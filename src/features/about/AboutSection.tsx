@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocale } from "@/features/locale/LocaleProvider";
+import { loadAsciiFont } from "@/shared/ascii/mountAsciiScene";
 import { PortraitThreeModel } from "@/features/portrait-three/PortraitThreeModel";
 import { mountAboutAsciiScene, type AboutSceneName } from "./aboutScenes";
 import styles from "./about.module.css";
@@ -108,20 +109,13 @@ export function AboutSection() {
     const cleanups: Array<() => void> = [];
 
     const mountAll = async () => {
-      const fontFace = new FontFace(
-        "About Plex Mono",
-        'url("/preview/fonts/IBMPlexMono-Medium.woff2")',
-      );
-      await fontFace.load();
-      document.fonts.add(fontFace);
+      const fontFamily = await loadAsciiFont();
       if (disposed) return;
 
       STEP_SCENES.forEach((step, index) => {
         const canvas = sceneRefs.current[index];
         if (!canvas) return;
-        cleanups.push(
-          mountAboutAsciiScene(canvas, step.scene, "About Plex Mono"),
-        );
+        cleanups.push(mountAboutAsciiScene(canvas, step.scene, fontFamily));
       });
     };
 

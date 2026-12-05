@@ -1,0 +1,10 @@
+.tag {
+  font: var(--font-label);
+  color: var(--color-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.bracket {
+  color: var(--color-accent);
+}

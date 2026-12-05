@@ -2,9 +2,12 @@
 
 import * as THREE from "three";
 import { useEffect, useRef, useState } from "react";
+import { useLocale } from "@/features/locale/LocaleProvider";
 import { createAmbientField, hash2D, type FieldPointer } from "./kbtuField";
 import { createFloorScene } from "./kbtuFloor";
 import styles from "./kbtu-three.module.css";
+
+type SceneStatus = "loading" | "ready" | "fallback" | "error";
 
 type KbtuVariantName = "K80" | "K120" | "K160";
 
@@ -244,8 +247,9 @@ function rgba(hex: string, alpha: number): string {
   return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${alpha})`;
 }
 
-function chooseVariant(width: number): KbtuVariantName {
-  const cols = Math.max(20, Math.round(width / 8));
+/** Picks the grid by the width the building itself will occupy in the stage. */
+function chooseVariant(width: number, height: number): KbtuVariantName {
+  const cols = Math.max(20, Math.round(Math.min(width, height * 1.6) / 8));
   if (cols > 130) return "K160";
   if (cols > 90) return "K120";
   return "K80";
@@ -486,7 +490,7 @@ function drawCanvasFallback(
     const height = host.clientHeight;
     if (!width || !height) return;
 
-    const variantName = chooseVariant(width);
+    const variantName = chooseVariant(width, height);
     const variant = source.variants[variantName];
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const scale = Math.min(
@@ -536,20 +540,13 @@ function drawCanvasFallback(
   return () => observer.disconnect();
 }
 
-type KbtuThreeModelProps = {
-  standalone?: boolean;
-  sectionId?: string;
-};
-
-export function KbtuThreeModel({
-  standalone = true,
-  sectionId,
-}: KbtuThreeModelProps) {
-  const stageRef = useRef<HTMLElement>(null);
+export function KbtuThreeModel() {
+  const { dictionary } = useLocale();
+  const stageRef = useRef<HTMLDivElement>(null);
   const fieldRef = useRef<HTMLCanvasElement>(null);
   const floorRef = useRef<HTMLCanvasElement>(null);
   const hostRef = useRef<HTMLDivElement>(null);
-  const [status, setStatus] = useState("Loading KBTU ASCII data…");
+  const [status, setStatus] = useState<SceneStatus>("loading");
 
   useEffect(() => {
     const stage = stageRef.current;
@@ -608,7 +605,7 @@ export function KbtuThreeModel({
       scene = new THREE.Scene();
       camera = new THREE.PerspectiveCamera(24, 1, 1, 8000);
 
-      let currentVariant = chooseVariant(host.clientWidth);
+      let currentVariant = chooseVariant(host.clientWidth, host.clientHeight);
       let built = createBuildingGeometry(source, currentVariant);
       geometry = built.geometry;
 
@@ -699,7 +696,7 @@ export function KbtuThreeModel({
         cleanupFallback = drawCanvasFallback(host, source, "KBTU Plex Mono");
         floor?.resize(host.clientHeight * 0.78);
         floor?.draw(0, true, true);
-        setStatus("Static ASCII fallback · WebGL2 is unavailable");
+        setStatus("fallback");
         return;
       }
 
@@ -802,7 +799,7 @@ export function KbtuThreeModel({
 
         field?.resize();
 
-        const nextVariant = chooseVariant(width);
+        const nextVariant = chooseVariant(width, height);
         if (nextVariant !== currentVariant) {
           geometry?.dispose();
           built = createBuildingGeometry(source, nextVariant);
@@ -951,7 +948,7 @@ export function KbtuThreeModel({
       reducedMotion.addEventListener("change", onMotionChange);
 
       resize();
-      setStatus("");
+      setStatus("ready");
 
       return () => {
         stage.removeEventListener("pointermove", onPointerMove);
@@ -974,9 +971,7 @@ export function KbtuThreeModel({
       .catch((error: unknown) => {
         if (disposed) return;
         console.error("Unable to initialize the Three.js KBTU model", error);
-        setStatus(
-          "Could not load the KBTU ASCII model. Check local assets and try again.",
-        );
+        setStatus("error");
       });
 
     return () => {
@@ -994,31 +989,19 @@ export function KbtuThreeModel({
     };
   }, []);
 
-  const stage = (
-    <section
-      id={sectionId}
-      ref={stageRef}
-      className={styles.stage}
-      data-theme="dark"
-      aria-labelledby="kbtu-title"
-    >
+  return (
+    <div ref={stageRef} className={styles.stage}>
       <canvas ref={fieldRef} className={styles.field} aria-hidden="true" />
       <canvas ref={floorRef} className={styles.floor} aria-hidden="true" />
       <div ref={hostRef} className={styles.canvasHost} aria-hidden="true" />
-      {status && (
+      {status !== "ready" && (
         <p
           className={styles.status}
-          role={status.startsWith("Could not") ? "alert" : "status"}
+          role={status === "error" ? "alert" : "status"}
         >
-          {status}
+          {dictionary.education.sceneStatus[status]}
         </p>
       )}
-    </section>
+    </div>
   );
-
-  if (!standalone) {
-    return stage;
-  }
-
-  return <main className={styles.page}>{stage}</main>;
 }

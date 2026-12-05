@@ -1,0 +1,174 @@
+.education {
+  padding-block: calc(var(--header-h) + var(--space-section)) 0;
+  overflow-x: clip;
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+}
+
+.title {
+  font: 500 clamp(1.25rem, 1.1rem + 0.6vw, 1.75rem) / 1.2
+    var(--font-family-text);
+  letter-spacing: 0.02em;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.university {
+  display: grid;
+  margin-top: var(--space-32);
+}
+
+.universityHead {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-12);
+  max-width: 52rem;
+  margin: 0 auto var(--space-48);
+  text-align: center;
+}
+
+.universityHead h3 {
+  font: var(--font-h2);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.facts {
+  width: min(100%, 64rem);
+  margin: var(--space-48) auto 0;
+}
+
+.facts > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-8) var(--space-24);
+  padding-block: var(--space-16);
+  border-top: 1px solid var(--color-line-subtle);
+}
+
+.facts dt {
+  font: var(--font-label);
+  color: var(--color-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.facts dd {
+  font: var(--font-lead);
+}
+
+@media (min-width: 48em) {
+  .facts {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-24);
+    margin-top: var(--space-64);
+  }
+
+  .facts > div {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    align-items: center;
+    gap: var(--space-8);
+    padding: 0;
+    border-top: 0;
+    text-align: center;
+  }
+
+  .facts dd {
+    font: var(--font-h3);
+    text-wrap: balance;
+  }
+}
+
+.path {
+  display: grid;
+  align-items: center;
+  gap: var(--space-24);
+  margin-top: var(--space-48);
+  padding-top: var(--space-32);
+  border-top: 1px solid var(--color-line-subtle);
+}
+
+.pathNode {
+  display: flex;
+  align-items: center;
+  gap: var(--space-16);
+}
+
+.pathNode h3,
+.pathTitle {
+  margin-top: var(--space-4);
+  font: var(--font-h3);
+  white-space: nowrap;
+}
+
+.pathNote {
+  color: var(--color-text-secondary);
+}
+
+.pathNode:first-child .pathNote {
+  color: var(--color-accent);
+}
+
+.diploma {
+  display: block;
+  flex: none;
+  width: 6rem;
+  height: 4.5rem;
+}
+
+.pathLine {
+  display: none;
+  width: 100%;
+  height: 1.25rem;
+}
+
+.nowTag {
+  font: var(--font-label);
+  color: var(--color-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: var(--space-8);
+  border-radius: 50%;
+  vertical-align: 0.1em;
+  background: var(--color-accent);
+  box-shadow: 0 0 8px 1px rgb(232 78 83 / 0.8);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dot {
+    animation: blink 2s steps(2, jump-none) infinite;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@media (min-width: 48em) {
+  .path {
+    grid-template-columns: auto minmax(6rem, 1fr) auto;
+  }
+
+  .pathLine {
+    display: block;
+  }
+
+  .pathNow {
+    justify-content: flex-end;
+    text-align: right;
+  }
+}

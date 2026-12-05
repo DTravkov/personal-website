@@ -1,5 +1,6 @@
 import { AboutSection } from "@/features/about/AboutSection";
-import { KbtuThreeModel } from "@/features/kbtu-three/KbtuThreeModel";
+import { CoursesSection } from "@/features/courses/CoursesSection";
+import { EducationSection } from "@/features/education/EducationSection";
 import { SiteHeader } from "@/features/navigation/SiteHeader";
 
 export default function Home() {
@@ -8,7 +9,8 @@ export default function Home() {
       <SiteHeader />
       <main id="main" tabIndex={-1}>
         <AboutSection />
-        <KbtuThreeModel standalone={false} sectionId="education" />
+        <EducationSection />
+        <CoursesSection />
       </main>
     </>
   );

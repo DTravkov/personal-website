@@ -63,5 +63,77 @@
       "title": "Backend and systems that handle load",
       "description": "At university and during my first internship I got hooked on backend work: how to design systems that handle heavy load and don’t break."
     }
+  },
+  "education": {
+    "heading": "Education",
+    "university": {
+      "tag": "university",
+      "name": "Kazakh-British Technical University",
+      "facts": [
+        {
+          "term": "Degree",
+          "description": "Bachelor’s"
+        },
+        {
+          "term": "Program",
+          "description": "Information Systems"
+        },
+        {
+          "term": "Year",
+          "description": "Third"
+        }
+      ]
+    },
+    "school": {
+      "tag": "school",
+      "name": "School No. 20",
+      "note": "Graduated with honors"
+    },
+    "now": {
+      "tag": "now",
+      "title": "KBTU",
+      "note": "3rd year"
+    },
+    "sceneStatus": {
+      "loading": "Loading the university scene…",
+      "fallback": "Static text-art view · WebGL2 is unavailable",
+      "error": "Could not load the university scene."
+    }
+  },
+  "courses": {
+    "heading": "Courses that mattered most",
+    "intro": "I try to go further than the syllabus asks. These are the courses that made me a better developer.",
+    "yes": "yes",
+    "no": "no",
+    "items": [
+      {
+        "title": "Programming Principles I",
+        "description": "First programs: variables, conditions, loops, functions. Learned to break a problem into steps"
+      },
+      {
+        "title": "Programming Principles II",
+        "description": "Data structures, files and modules. Started writing programs bigger than one file"
+      },
+      {
+        "title": "Object-Oriented Programming",
+        "description": "Classes, inheritance, interfaces, design principles. Learned to think about how code is built, not only whether it runs"
+      },
+      {
+        "title": "Algorithms and Data Structures",
+        "description": "Complexity, sorting, trees, graphs, hash tables. Now I can tell why one solution beats another"
+      },
+      {
+        "title": "Databases",
+        "description": "The relational model, SQL, normalization, indexes, transactions. Learned to design a schema for the task"
+      },
+      {
+        "title": "Web Development",
+        "description": "How the web works: HTTP, REST APIs, connecting a frontend to a backend"
+      },
+      {
+        "title": "Computer Architecture",
+        "description": "How a CPU runs code: memory, caches, machine instructions"
+      }
+    ]
   }
 }

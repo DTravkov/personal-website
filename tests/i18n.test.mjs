@@ -57,3 +57,37 @@ test("English is the default locale", async () => {
 
   assert.equal(english.home.title, "Personal website");
 });
+
+const expectedCourses = [
+  "Programming Principles I",
+  "Programming Principles II",
+  "Object-Oriented Programming",
+  "Algorithms and Data Structures",
+  "Databases",
+  "Web Development",
+  "Computer Architecture",
+];
+
+test("every locale lists the same completed courses with descriptions", async () => {
+  for (const locale of ["en", "ru", "kk"]) {
+    const { courses } = await loadDictionary(locale);
+
+    assert.deepEqual(
+      courses.items.map((item) => item.title),
+      expectedCourses,
+      locale,
+    );
+    for (const item of courses.items) {
+      assert.ok(item.description.trim().length > 0, `${locale}:${item.title}`);
+    }
+  }
+});
+
+test("every locale describes degree, programme and year of the university", async () => {
+  for (const locale of ["en", "ru", "kk"]) {
+    const { education } = await loadDictionary(locale);
+
+    assert.equal(education.university.facts.length, 3, locale);
+    assert.ok(education.school.name.length > 0, locale);
+  }
+});

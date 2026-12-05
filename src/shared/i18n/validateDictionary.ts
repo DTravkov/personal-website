@@ -1,4 +1,7 @@
-type DictionaryValue = string | { [key: string]: DictionaryValue };
+type DictionaryValue =
+  | string
+  | readonly DictionaryValue[]
+  | { readonly [key: string]: DictionaryValue };
 
 function getKeys(value: DictionaryValue, prefix = ""): string[] {
   if (typeof value === "string") {

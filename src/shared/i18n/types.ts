@@ -8,6 +8,16 @@ export type AboutStepCopy = {
   description: string;
 };
 
+export type DictionaryFact = {
+  term: string;
+  description: string;
+};
+
+export type CourseCopy = {
+  title: string;
+  description: string;
+};
+
 export type Dictionary = {
   metadata: {
     title: string;
@@ -57,5 +67,35 @@ export type Dictionary = {
     step1: AboutStepCopy;
     step2: AboutStepCopy;
     step3: AboutStepCopy;
+  };
+  education: {
+    heading: string;
+    university: {
+      tag: string;
+      name: string;
+      facts: DictionaryFact[];
+    };
+    school: {
+      tag: string;
+      name: string;
+      note: string;
+    };
+    now: {
+      tag: string;
+      title: string;
+      note: string;
+    };
+    sceneStatus: {
+      loading: string;
+      fallback: string;
+      error: string;
+    };
+  };
+  courses: {
+    heading: string;
+    intro: string;
+    yes: string;
+    no: string;
+    items: CourseCopy[];
   };
 };
