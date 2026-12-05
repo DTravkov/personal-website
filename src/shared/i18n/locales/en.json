@@ -1,19 +1,67 @@
 {
   "metadata": {
-    "title": "Demid Travkov | Personal website",
-    "description": "Personal website of Demid Travkov."
+    "title": "Demid Travkov · Backend developer",
+    "description": "KBTU student building backends with Python and FastAPI. Projects, skills, courses and contact."
   },
   "home": {
     "title": "Personal website",
     "summary": "Welcome to my personal website."
   },
   "languageSwitcher": {
-    "label": "Choose language",
+    "label": "Site language",
     "announcement": "Language changed to {language}."
   },
   "languages": {
     "en": "English",
     "ru": "Russian",
     "kk": "Kazakh"
+  },
+  "nav": {
+    "skipToContent": "Skip to content",
+    "brand": "Travkov Demid",
+    "backToTop": ", back to top",
+    "sectionsLabel": "Page sections",
+    "menuButton": "Menu",
+    "menuTitle": "Menu",
+    "closeMenu": "Close",
+    "closeMenuLabel": "Close menu",
+    "sections": {
+      "about": "About",
+      "education": "Education",
+      "courses": "Courses",
+      "life": "Outside class",
+      "projects": "Projects",
+      "plans": "Plans",
+      "contacts": "Contact"
+    }
+  },
+  "about": {
+    "hero": {
+      "name": "Demid Travkov",
+      "role": "[ Backend developer ]",
+      "location": "Almaty, UTC+5",
+      "studyPrimary": "KBTU · 3rd year",
+      "studySecondary": "Information Systems",
+      "emailCta": "Email me",
+      "scrollHint": "scroll ↓",
+      "portraitAriaLabel": "Portrait of Demid drawn in text characters"
+    },
+    "heading": "About me",
+    "statement": "I’m 20. Since I was a kid I’ve liked figuring out how programs work and what’s under the hood.",
+    "step1": {
+      "kicker": "10th grade",
+      "title": "My own Unity game",
+      "description": "I got into development in 10th grade: I wanted to make my own game in Unity."
+    },
+    "step2": {
+      "kicker": "First code",
+      "title": "First lines of code and the first fixed bug",
+      "description": "I wrote my first lines of code, fixed my first bug and knew this was what I wanted to do."
+    },
+    "step3": {
+      "kicker": "University and internship",
+      "title": "Backend and systems that handle load",
+      "description": "At university and during my first internship I got hooked on backend work: how to design systems that handle heavy load and don’t break."
+    }
   }
 }

@@ -536,7 +536,15 @@ function drawCanvasFallback(
   return () => observer.disconnect();
 }
 
-export function KbtuThreeModel() {
+type KbtuThreeModelProps = {
+  standalone?: boolean;
+  sectionId?: string;
+};
+
+export function KbtuThreeModel({
+  standalone = true,
+  sectionId,
+}: KbtuThreeModelProps) {
   const stageRef = useRef<HTMLElement>(null);
   const fieldRef = useRef<HTMLCanvasElement>(null);
   const floorRef = useRef<HTMLCanvasElement>(null);
@@ -986,33 +994,43 @@ export function KbtuThreeModel() {
     };
   }, []);
 
-  return (
-    <main className={styles.page}>
-      <section
-        ref={stageRef}
-        className={styles.stage}
-        aria-labelledby="kbtu-title"
-      >
-        <canvas ref={fieldRef} className={styles.field} aria-hidden="true" />
-        <canvas ref={floorRef} className={styles.floor} aria-hidden="true" />
-        <div ref={hostRef} className={styles.canvasHost} aria-hidden="true" />
-        <header className={styles.header}>
-          <p className={styles.eyebrow}>ASCII STUDY / 01</p>
+  const stage = (
+    <section
+      id={sectionId}
+      ref={stageRef}
+      className={styles.stage}
+      data-theme="dark"
+      aria-labelledby="kbtu-title"
+    >
+      <canvas ref={fieldRef} className={styles.field} aria-hidden="true" />
+      <canvas ref={floorRef} className={styles.floor} aria-hidden="true" />
+      <div ref={hostRef} className={styles.canvasHost} aria-hidden="true" />
+      <header className={styles.header}>
+        <p className={styles.eyebrow}>ASCII STUDY / 01</p>
+        {standalone ? (
           <h1 id="kbtu-title">Kazakh-British Technical University</h1>
-        </header>
-        <p className={styles.caption}>THREE.JS · DEPTH-MAPPED GLYPH MODEL</p>
-        <p className={styles.hint}>
-          Move the pointer to rotate · Reduced motion supported
-        </p>
-        {status && (
-          <p
-            className={styles.status}
-            role={status.startsWith("Could not") ? "alert" : "status"}
-          >
-            {status}
-          </p>
+        ) : (
+          <h2 id="kbtu-title">Kazakh-British Technical University</h2>
         )}
-      </section>
-    </main>
+      </header>
+      <p className={styles.caption}>THREE.JS · DEPTH-MAPPED GLYPH MODEL</p>
+      <p className={styles.hint}>
+        Move the pointer to rotate · Reduced motion supported
+      </p>
+      {status && (
+        <p
+          className={styles.status}
+          role={status.startsWith("Could not") ? "alert" : "status"}
+        >
+          {status}
+        </p>
+      )}
+    </section>
   );
+
+  if (!standalone) {
+    return stage;
+  }
+
+  return <main className={styles.page}>{stage}</main>;
 }

@@ -12,23 +12,43 @@ async function loadDictionary(locale) {
   return JSON.parse(source);
 }
 
-function getKeys(value, prefix = "") {
+function getEntries(value, prefix = "") {
   if (typeof value === "string") {
-    return [prefix];
+    return [[prefix, value]];
   }
 
   return Object.entries(value).flatMap(([key, child]) =>
-    getKeys(child, prefix ? `${prefix}.${key}` : key),
+    getEntries(child, prefix ? `${prefix}.${key}` : key),
   );
 }
 
 test("all locale dictionaries expose the English dictionary keys", async () => {
   const english = await loadDictionary("en");
-  const expectedKeys = getKeys(english).sort();
+  const expectedKeys = getEntries(english)
+    .map(([key]) => key)
+    .sort();
 
   for (const locale of ["ru", "kk"]) {
     const dictionary = await loadDictionary(locale);
-    assert.deepEqual(getKeys(dictionary).sort(), expectedKeys, locale);
+    assert.deepEqual(
+      getEntries(dictionary)
+        .map(([key]) => key)
+        .sort(),
+      expectedKeys,
+      locale,
+    );
+  }
+});
+
+test("all locale dictionary strings are non-empty", async () => {
+  for (const locale of ["en", "ru", "kk"]) {
+    const dictionary = await loadDictionary(locale);
+    for (const [key, value] of getEntries(dictionary)) {
+      assert.ok(
+        typeof value === "string" && value.trim().length > 0,
+        `${locale}:${key} should not be empty`,
+      );
+    }
   }
 });
 

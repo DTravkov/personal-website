@@ -16,6 +16,49 @@
   touch-action: pan-y;
 }
 
+.heroHud {
+  place-items: stretch;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas: "tl tr" "p p" "bl br";
+  row-gap: var(--space-16);
+  padding: calc(var(--header-h) + var(--space-8)) var(--space-margin)
+    var(--space-24);
+}
+
+.heroHud .portrait {
+  grid-area: p;
+  align-self: center;
+  justify-self: center;
+  width: min(100%, calc((100svh - 13rem) * 1.2456), 62rem);
+}
+
+@media (min-width: 48em) {
+  .heroHud {
+    grid-template-columns: 1fr auto 1fr;
+    grid-template-areas: "tl p tr" "tl p tr" "bl p br";
+    column-gap: var(--space-32);
+    padding-bottom: var(--space-32);
+  }
+
+  .heroHud .portrait {
+    width: min(
+      calc(100vw - 2 * var(--space-margin) - 30rem),
+      calc((100svh - 8rem) * 1.2456),
+      62rem
+    );
+  }
+}
+
+@media (max-width: 47.99em) {
+  .heroHud {
+    min-height: 100svh;
+    align-content: space-between;
+    row-gap: var(--space-24);
+    padding-bottom: calc(var(--menu-btn-space) + var(--space-8));
+  }
+}
+
 .heroCanvas,
 .heroGl {
   position: absolute;
