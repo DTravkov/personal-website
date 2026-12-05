@@ -219,7 +219,7 @@ function loadKbtuData(): Promise<KbtuAsciiData> {
   if (!kbtuDataPromise) {
     kbtuDataPromise = new Promise<KbtuAsciiData>((resolve, reject) => {
       const script = document.createElement("script");
-      script.src = "/preview/data/kbtu.js";
+      script.src = "/data/kbtu.js";
       script.async = true;
       script.onload = () => {
         if (dataWindow.KBTU) {
@@ -231,7 +231,7 @@ function loadKbtuData(): Promise<KbtuAsciiData> {
         }
       };
       script.onerror = () =>
-        reject(new Error("Unable to load /preview/data/kbtu.js"));
+        reject(new Error("Unable to load /data/kbtu.js"));
       document.head.append(script);
     }).catch((error: unknown) => {
       kbtuDataPromise = undefined;
@@ -589,7 +589,7 @@ export function KbtuThreeModel() {
 
       const fontFace = new FontFace(
         "KBTU Plex Mono",
-        'url("/preview/fonts/IBMPlexMono-Regular.woff2")',
+        'url("/fonts/IBMPlexMono-Regular.woff2")',
       );
       await fontFace.load();
       document.fonts.add(fontFace);

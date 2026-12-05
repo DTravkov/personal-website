@@ -33,7 +33,6 @@ The development server is available at <http://localhost:3000>.
 - `src/features/` contains feature-owned UI and behavior.
 - `src/shared/` contains code shared by multiple features.
 - `public/` contains only runtime assets referenced by the application.
-- `scripts/` contains build-time and validation tools.
 - `tests/` will contain focused automated tests as features are implemented.
 
 CSS Modules keep styles scoped to their owning component.

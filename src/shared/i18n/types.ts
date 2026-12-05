@@ -44,6 +44,11 @@ export type CourseCopy = {
   description: string;
 };
 
+export type PrivacySectionCopy = {
+  title: string;
+  paragraphs: string[];
+};
+
 export type Dictionary = {
   metadata: {
     title: string;
@@ -155,5 +160,47 @@ export type Dictionary = {
     /** Template with `{folders}` and `{items}` placeholders. */
     counts: string;
     categories: SkillCategoryCopy[];
+  };
+  contacts: {
+    heading: string;
+    tag: string;
+    copy: string;
+    copied: string;
+    write: string;
+    linksLabel: string;
+  };
+  footer: {
+    copyright: string;
+    privacy: string;
+    top: string;
+    home: string;
+  };
+  privacy: {
+    metadata: {
+      title: string;
+      description: string;
+    };
+    homeLabel: string;
+    tag: string;
+    heading: string;
+    lead: string;
+    tocLabel: string;
+    /** Nine sections in a fixed order; the third one is followed by the storage table. */
+    sections: PrivacySectionCopy[];
+    storage: {
+      label: string;
+      columns: string[];
+      rows: Array<{
+        name: string;
+        where: string;
+        purpose: string;
+        lifetime: string;
+      }>;
+      closing: string;
+    };
+    contact: {
+      before: string;
+      after: string;
+    };
   };
 };

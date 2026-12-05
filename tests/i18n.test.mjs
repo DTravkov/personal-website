@@ -133,3 +133,15 @@ test("every locale lists the same projects and skill folders", async () => {
     assert.ok(skills.counts.includes("{items}"), locale);
   }
 });
+
+test("every locale ships the privacy policy with the same structure", async () => {
+  for (const locale of ["en", "ru", "kk"]) {
+    const { privacy, contacts, footer } = await loadDictionary(locale);
+
+    assert.equal(privacy.sections.length, 9, locale);
+    assert.equal(privacy.storage.columns.length, 4, locale);
+    assert.equal(privacy.storage.rows.length, 1, locale);
+    assert.ok(contacts.copy && contacts.copied && contacts.write, locale);
+    assert.ok(footer.copyright && footer.privacy && footer.home, locale);
+  }
+});

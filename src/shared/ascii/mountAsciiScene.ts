@@ -18,7 +18,7 @@ const LINE_HEIGHT = 1.22;
 const STILL_TIME = 3.2;
 
 const FONT_FAMILY = "Ascii Plex Mono";
-const FONT_URL = "/preview/fonts/IBMPlexMono-Medium.woff2";
+const FONT_URL = "/fonts/IBMPlexMono-Medium.woff2";
 
 let fontPromise: Promise<string> | undefined;
 

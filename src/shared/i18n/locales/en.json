@@ -282,5 +282,104 @@
         ]
       }
     ]
+  },
+  "contacts": {
+    "heading": "Contact",
+    "tag": "email is the best way to reach me",
+    "copy": "Copy email",
+    "copied": "Email copied",
+    "write": "Write",
+    "linksLabel": "Profiles"
+  },
+  "footer": {
+    "copyright": "© 2026 Demid Travkov",
+    "privacy": "Privacy policy",
+    "top": "Back to top ↑",
+    "home": "Home"
+  },
+  "privacy": {
+    "metadata": {
+      "title": "Privacy policy · Demid Travkov",
+      "description": "Demid Travkov’s site collects no visitor data. What’s stored in your browser and what happens to your emails"
+    },
+    "homeLabel": "to the homepage",
+    "tag": "document",
+    "heading": "Privacy policy",
+    "lead": "This site collects no visitor data. Below you’ll find what’s stored in your browser, what happens to your emails and what rights you have.",
+    "tocLabel": "Policy sections",
+    "sections": [
+      {
+        "title": "Who runs this site",
+        "paragraphs": [
+          "This is Demid Travkov’s personal site. The policy describes how the site handles visitor data and covers every language version."
+        ]
+      },
+      {
+        "title": "What data the site collects",
+        "paragraphs": [
+          "None. The site has no forms, sign-up, cookies, analytics, counters or ads.",
+          "Fonts and scripts are on the same server as the pages. Your browser doesn’t contact third-party services, so they don’t learn about your visit."
+        ]
+      },
+      {
+        "title": "What’s stored in your browser",
+        "paragraphs": [
+          "The site keeps a single service entry in your browser so it can remember your language. It stays in your browser only: the site doesn’t receive it and doesn’t send it anywhere."
+        ]
+      },
+      {
+        "title": "Emails",
+        "paragraphs": [
+          "When you email me, I see your address and your message. I use them only to reply: I don’t share them with anyone or add you to mailing lists.",
+          "I keep our emails as long as we need them. If you ask, I’ll delete them."
+        ]
+      },
+      {
+        "title": "Hosting logs",
+        "paragraphs": [
+          "The server that hosts the site may log technical request data on its own: IP address, time, page address and browser type. The server needs them to run and stay protected.",
+          "The hosting provider keeps these logs under its own policy. I don’t collect or analyze them."
+        ]
+      },
+      {
+        "title": "Links to other sites",
+        "paragraphs": [
+          "The site links to GitHub, Telegram and LinkedIn. When you follow these links, their own rules apply. I’m not responsible for how they handle data."
+        ]
+      },
+      {
+        "title": "Your rights",
+        "paragraphs": [
+          "You can ask what data of yours I have and ask me to correct or delete it. In practice that’s only our emails. Write to the address in section 09."
+        ]
+      },
+      {
+        "title": "Changes to this policy",
+        "paragraphs": [
+          "If the policy changes, the new version will appear on this page."
+        ]
+      },
+      {
+        "title": "How to reach me",
+        "paragraphs": []
+      }
+    ],
+    "storage": {
+      "label": "Browser entries",
+      "columns": ["Entry", "Where", "Why", "How long"],
+      "rows": [
+        {
+          "name": "personal-website.locale",
+          "where": "localStorage",
+          "purpose": "Remember the language you chose",
+          "lifetime": "Until you clear site data"
+        }
+      ],
+      "closing": "You can delete these entries in your browser settings, under site data or history."
+    },
+    "contact": {
+      "before": "Send questions about your data to",
+      "after": "."
+    }
   }
 }

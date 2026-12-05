@@ -383,7 +383,7 @@ function loadPortraitData(): Promise<PortraitAsciiData> {
   if (!portraitDataPromise) {
     portraitDataPromise = new Promise<PortraitAsciiData>((resolve, reject) => {
       const script = document.createElement("script");
-      script.src = "/preview/data/portrait.js";
+      script.src = "/data/portrait.js";
       script.async = true;
       script.onload = () => {
         if (dataWindow.PORTRAIT) {
@@ -397,7 +397,7 @@ function loadPortraitData(): Promise<PortraitAsciiData> {
         }
       };
       script.onerror = () =>
-        reject(new Error("Unable to load /preview/data/portrait.js"));
+        reject(new Error("Unable to load /data/portrait.js"));
       document.head.append(script);
     }).catch((error: unknown) => {
       portraitDataPromise = undefined;
@@ -660,7 +660,7 @@ export function PortraitThreeModel({
 
       const fontFace = new FontFace(
         "Portrait Plex Mono",
-        'url("/preview/fonts/IBMPlexMono-Regular.woff2")',
+        'url("/fonts/IBMPlexMono-Regular.woff2")',
       );
       await fontFace.load();
       document.fonts.add(fontFace);

@@ -9,6 +9,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { usePathname } from "next/navigation";
 import { defaultLocale, getDictionary } from "@/shared/i18n/dictionaries";
 import { isLocale, localeStorageKey } from "@/shared/i18n/locale";
 import type { Dictionary, Locale } from "@/shared/i18n/types";
@@ -39,14 +40,19 @@ export function LocaleProvider({
   }, []);
 
   const dictionary = getDictionary(locale);
+  const pathname = usePathname();
+  const { title, description } = pathname.startsWith("/privacy")
+    ? dictionary.privacy.metadata
+    : dictionary.metadata;
 
   useEffect(() => {
     document.documentElement.lang = locale;
-    document.title = dictionary.metadata.title;
+    document.title = title;
 
-    const description = document.querySelector('meta[name="description"]');
-    description?.setAttribute("content", dictionary.metadata.description);
-  }, [dictionary.metadata.description, dictionary.metadata.title, locale]);
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute("content", description);
+  }, [description, locale, title]);
 
   const setLocale = useCallback((nextLocale: Locale) => {
     window.localStorage.setItem(localeStorageKey, nextLocale);

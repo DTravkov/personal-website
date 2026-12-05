@@ -7,6 +7,7 @@ import {
   useState,
   type CSSProperties,
 } from "react";
+import { localeBadge } from "@/shared/i18n/locale";
 import { getDictionary } from "@/shared/i18n/dictionaries";
 import { locales, type Locale } from "@/shared/i18n/types";
 import { useLocale } from "@/features/locale/LocaleProvider";
@@ -30,12 +31,6 @@ const SECTION_IDS: readonly SectionId[] = [
   "plans",
   "contacts",
 ];
-
-const LOCALE_BADGE: Record<Locale, string> = {
-  ru: "РУС",
-  en: "ENG",
-  kk: "ҚАЗ",
-};
 
 const SCRAMBLE_POOL = "#%@&$*+=/<>01";
 
@@ -230,7 +225,7 @@ export function SiteHeader() {
             className={styles.langBtn}
             onClick={() => handleLocaleChange(availableLocale)}
           >
-            {LOCALE_BADGE[availableLocale]}
+            {localeBadge[availableLocale]}
           </button>
         );
       })}
