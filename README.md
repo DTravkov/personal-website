@@ -35,7 +35,7 @@ The development server is available at <http://localhost:3000>.
 - `public/` contains only runtime assets referenced by the application.
 - `tests/` will contain focused automated tests as features are implemented.
 
-CSS Modules keep styles scoped to their owning component.
+CSS Modules keep styles scoped to their owning component. No content can be meaningfully compressed, as the page contains no actual images or other similar static content, only ASCII art.
 
 ## Acceptance criteria
 
