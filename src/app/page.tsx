@@ -1,5 +1,6 @@
-import { HomeContent } from "@/features/home/HomeContent";
+import { PortraitModel } from "@/features/portrait-model/PortraitModel";
 
 export default function Home() {
-  return <HomeContent />;
+
+  return <div><PortraitModel></PortraitModel></div>;
 }

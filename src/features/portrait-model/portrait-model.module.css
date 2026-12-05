@@ -1,0 +1,73 @@
+:global(:root) {
+  color-scheme: dark;
+  --font-family-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+.main {
+  min-height: 100svh;
+  background: #0b0b0c;
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: max(100svh, 34rem);
+  overflow: hidden;
+  place-items: center;
+  padding: clamp(1rem, 4vw, 4rem);
+  color: #ededed;
+  background: #0b0b0c;
+}
+
+:global(.hero-canvas),
+:global(.hero-gl) {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.portrait {
+  z-index: 0;
+  width: min(100%, calc((100svh - 8rem) * 1.2456), 62rem);
+  margin: 0;
+}
+
+:global(.portrait-box) {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 715 / 574;
+}
+
+.tick {
+  position: absolute;
+  font: 400 1rem/1 var(--font-family-mono);
+  color: #6e737a;
+  pointer-events: none;
+}
+
+:global(.t1) { left: -0.75rem; top: -0.75rem; }
+:global(.t2) { right: -0.75rem; top: -0.75rem; }
+:global(.t3) { bottom: -0.75rem; left: -0.75rem; }
+:global(.t4) { right: -0.75rem; bottom: -0.75rem; }
+
+.title,
+.clock {
+  position: absolute;
+  margin: 0;
+  font: 500 0.875rem/1.4 var(--font-family-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.title { top: clamp(1rem, 4vw, 4rem); left: clamp(1rem, 4vw, 4rem); }
+.clock { top: clamp(1rem, 4vw, 4rem); right: clamp(1rem, 4vw, 4rem); }
+
+@media (max-width: 47.99em) {
+  .portrait { width: 100%; }
+  :global(.portrait-box) { width: 150%; margin-left: -25%; }
+  .tick { display: none; }
+}
