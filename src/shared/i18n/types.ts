@@ -20,6 +20,20 @@ export type LifeGroupCopy = {
   tiles: LifeTileCopy[];
 };
 
+export type ProjectCopy = {
+  /** Identifier of the ASCII scene drawn on the card cover. */
+  scene: string;
+  tag: string;
+  title: string;
+  description: string;
+  facts: DictionaryFact[];
+};
+
+export type SkillCategoryCopy = {
+  name: string;
+  items: string[];
+};
+
 export type DictionaryFact = {
   term: string;
   description: string;
@@ -113,5 +127,33 @@ export type Dictionary = {
   life: {
     heading: string;
     groups: LifeGroupCopy[];
+  };
+  projects: {
+    heading: string;
+    githubLabel: string;
+    items: ProjectCopy[];
+    scenes: {
+      lms: {
+        title: string;
+        menu: string[];
+        headings: string[][];
+        log: string;
+        keys: string;
+      };
+      board: {
+        idea: string;
+        me: string;
+        friend: string;
+        online: string;
+      };
+    };
+  };
+  skills: {
+    heading: string;
+    folderLabel: string;
+    allFolders: string;
+    /** Template with `{folders}` and `{items}` placeholders. */
+    counts: string;
+    categories: SkillCategoryCopy[];
   };
 };

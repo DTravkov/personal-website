@@ -176,5 +176,111 @@
         ]
       }
     ]
+  },
+  "projects": {
+    "heading": "Projects",
+    "items": [
+      {
+        "scene": "lms",
+        "tag": "console app",
+        "title": "University LMS",
+        "description": "A prototype command-line system for running a university",
+        "facts": [
+          {
+            "term": "Stack",
+            "description": "Plain Java, no frameworks"
+          },
+          {
+            "term": "Status",
+            "description": "Done"
+          }
+        ]
+      },
+      {
+        "scene": "repl",
+        "tag": "interpreter",
+        "title": "My own programming language",
+        "description": "An interpreter for my own language, built by following Robert Nystrom’s Crafting Interpreters",
+        "facts": [
+          {
+            "term": "Stack",
+            "description": "Java"
+          },
+          {
+            "term": "Status",
+            "description": "In progress"
+          }
+        ]
+      },
+      {
+        "scene": "board",
+        "tag": "open source",
+        "title": "Collaborative whiteboard",
+        "description": "An open-source whiteboard for group work. We’re building it for the Introduction to Open-Source course",
+        "facts": [
+          {
+            "term": "Stack",
+            "description": "React, FastAPI, Redis, PostgreSQL"
+          },
+          {
+            "term": "Status",
+            "description": "In progress"
+          }
+        ]
+      }
+    ],
+    "scenes": {
+      "lms": {
+        "title": "LMS 0.1 · university",
+        "menu": ["Students", "Courses", "Grades", "Exit"],
+        "headings": [
+          ["ID", "Student", "Group"],
+          ["Code", "Course", "Credits"],
+          ["ID", "Course", "Progress"]
+        ],
+        "log": "log",
+        "keys": "[j/k] select  [enter] open  [q] quit"
+      },
+      "board": {
+        "idea": "idea",
+        "me": "me",
+        "friend": "friend",
+        "online": "2 online · ws sync"
+      }
+    },
+    "githubLabel": "GitHub"
+  },
+  "skills": {
+    "heading": "Skills",
+    "folderLabel": "Show a skill category",
+    "allFolders": "all folders",
+    "counts": "{folders} folders · {items} items",
+    "categories": [
+      {
+        "name": "Focus",
+        "items": ["Microservice backends with FastAPI"]
+      },
+      {
+        "name": "Languages",
+        "items": ["Python", "Java", "JavaScript", "TypeScript"]
+      },
+      {
+        "name": "Frameworks",
+        "items": ["FastAPI", "Django", "Express.js", "React", "Angular"]
+      },
+      {
+        "name": "Infrastructure and data",
+        "items": ["Docker", "PostgreSQL", "Redis", "RabbitMQ", "Celery"]
+      },
+      {
+        "name": "Engineering basics",
+        "items": [
+          "Software architecture",
+          "Design principles",
+          "System design",
+          "Clean code"
+        ]
+      }
+    ]
   }
 }

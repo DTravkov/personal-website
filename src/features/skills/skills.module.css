@@ -1,0 +1,230 @@
+.skills {
+  margin-top: var(--space-block);
+}
+
+.title {
+  font: 500 clamp(1.75rem, 1.4rem + 1.5vw, 2.75rem) / 1.02
+    var(--font-family-text);
+  letter-spacing: -0.03em;
+}
+
+.term {
+  margin-top: var(--space-32);
+  border: 1px solid var(--color-line);
+  background: #070708;
+  container-type: inline-size;
+}
+
+.bar {
+  display: flex;
+  gap: var(--space-16);
+  padding: var(--space-12) var(--space-24);
+  border-bottom: 1px solid var(--color-line-subtle);
+  font: var(--font-label);
+  color: var(--color-text-secondary);
+}
+
+.dots {
+  color: var(--color-accent);
+  letter-spacing: 0.1em;
+}
+
+.main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.main > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.tree {
+  padding: var(--space-24);
+  border-bottom: 1px solid var(--color-line-subtle);
+}
+
+.root {
+  margin-bottom: var(--space-8);
+  font: var(--font-label);
+  color: var(--color-text-tertiary);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
+.buttons button {
+  min-height: 44px;
+  padding-inline: var(--space-12);
+  border: 0;
+  border-left: 2px solid transparent;
+  background: none;
+  color: var(--color-text-secondary);
+  font: var(--font-label);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    color 150ms,
+    background-color 150ms,
+    border-color 150ms;
+}
+
+.buttons button::before {
+  content: "├─ ";
+  color: var(--color-text-tertiary);
+}
+
+.buttons button:last-child::before {
+  content: "└─ ";
+}
+
+.buttons button:hover,
+.buttons button[aria-pressed="true"] {
+  border-left-color: var(--color-accent);
+  background: var(--color-bg-raised);
+  color: var(--color-text-primary);
+}
+
+.out {
+  display: grid;
+  align-content: start;
+  gap: var(--space-24);
+  padding: var(--space-24);
+}
+
+.row {
+  margin-inline: calc(-1 * var(--space-12));
+  padding: var(--space-8) var(--space-12);
+  border-left: 2px solid transparent;
+  transition:
+    opacity 300ms var(--ease-out),
+    background-color 200ms,
+    border-color 200ms;
+}
+
+.row dt {
+  min-height: 1.4em;
+  font: 500 var(--text-body) / 1.4 var(--font-family-mono);
+  color: var(--color-text-primary);
+}
+
+.prompt {
+  color: var(--color-accent);
+  white-space: pre;
+}
+
+.typing dt::after {
+  content: "▌";
+  color: var(--color-accent);
+}
+
+.hi {
+  border-left-color: var(--color-accent);
+  background: var(--color-bg-raised);
+}
+
+.row dd {
+  margin-top: var(--space-12);
+}
+
+.ls {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: var(--space-4) var(--space-24);
+  font: 400 var(--text-small) / 1.6 var(--font-family-mono);
+  color: var(--color-text-secondary);
+}
+
+.ls li {
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 200ms var(--ease-out),
+    color 150ms;
+}
+
+.ls li::before {
+  content: "▪ ";
+  color: var(--color-text-tertiary);
+}
+
+.ls li:hover {
+  color: var(--color-accent);
+}
+
+.off {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wait {
+    opacity: 0;
+  }
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--color-line-subtle);
+  font: var(--font-label);
+  color: var(--color-text-secondary);
+}
+
+.status span {
+  padding: var(--space-4) var(--space-12);
+}
+
+.mode {
+  background: var(--color-accent);
+  color: #0b0b0c;
+  font-weight: 500;
+}
+
+.sel {
+  color: var(--color-text-primary);
+}
+
+.count {
+  margin-left: auto;
+  color: var(--color-text-tertiary);
+}
+
+@container (min-width: 48rem) {
+  .main {
+    grid-template-columns: 15rem 1fr;
+    min-height: 26rem;
+  }
+
+  .tree {
+    border-right: 1px solid var(--color-line-subtle);
+    border-bottom: 0;
+  }
+
+  .buttons {
+    flex-direction: column;
+  }
+
+  .out {
+    padding: var(--space-32) var(--space-48);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row,
+  .ls li,
+  .buttons button {
+    transition: none;
+  }
+}

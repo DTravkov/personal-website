@@ -1,0 +1,130 @@
+.projects {
+  padding-block: calc(var(--space-section) + var(--space-64));
+  scroll-margin-top: var(--header-h);
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+}
+
+.title {
+  max-width: 13em;
+  font: 500 clamp(1.75rem, 1.4rem + 1.5vw, 2.75rem) / 1.02
+    var(--font-family-text);
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.stack {
+  display: grid;
+  gap: var(--space-32);
+  margin-top: var(--space-block);
+}
+
+.card {
+  display: grid;
+  border: 1px solid var(--color-line-subtle);
+  background: var(--color-bg-raised);
+}
+
+.cover {
+  display: flex;
+  flex-direction: column;
+  min-height: 20rem;
+  border-bottom: 1px solid var(--color-line-subtle);
+  background: var(--color-bg);
+}
+
+.canvas {
+  display: block;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+}
+
+.body {
+  display: grid;
+  align-content: start;
+  gap: var(--space-16);
+  padding: var(--space-24);
+}
+
+.name {
+  font: var(--font-h3);
+  text-wrap: balance;
+}
+
+.description {
+  max-width: 52ch;
+  color: var(--color-text-secondary);
+}
+
+.facts {
+  display: grid;
+  margin-top: var(--space-8);
+}
+
+.facts > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-16);
+  padding-block: var(--space-12);
+  border-top: 1px solid var(--color-line-subtle);
+}
+
+.facts dt {
+  font: var(--font-label);
+  color: var(--color-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.facts dd {
+  text-align: right;
+}
+
+@media (min-width: 64em) {
+  .card {
+    grid-template-columns: 3fr 2fr;
+    min-height: min(72svh, 38rem);
+  }
+
+  .cover {
+    border-right: 1px solid var(--color-line-subtle);
+    border-bottom: 0;
+  }
+
+  .body {
+    padding: var(--space-32);
+  }
+}
+
+@media (min-width: 64em) and (min-height: 40em) {
+  .item {
+    position: sticky;
+    top: calc(var(--header-h) + var(--space-16));
+  }
+
+  .item:nth-child(2) {
+    top: calc(var(--header-h) + var(--space-16) + var(--space-24));
+  }
+
+  .item:nth-child(3) {
+    top: calc(var(--header-h) + var(--space-16) + var(--space-48));
+  }
+}
+
+.facts dd a {
+  display: inline-block;
+  padding: var(--space-4) var(--space-12);
+  border: 1px solid var(--color-line);
+  font: var(--font-label);
+  color: var(--color-text-primary);
+  transition:
+    border-color 150ms var(--ease-out),
+    color 150ms var(--ease-out);
+}
+
+.facts dd a:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}

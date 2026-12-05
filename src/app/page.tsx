@@ -3,6 +3,7 @@ import { CoursesSection } from "@/features/courses/CoursesSection";
 import { EducationSection } from "@/features/education/EducationSection";
 import { LifeSection } from "@/features/life/LifeSection";
 import { SiteHeader } from "@/features/navigation/SiteHeader";
+import { ProjectsSection } from "@/features/projects/ProjectsSection";
 
 export default function Home() {
   return (
@@ -13,6 +14,7 @@ export default function Home() {
         <EducationSection />
         <CoursesSection />
         <LifeSection />
+        <ProjectsSection />
       </main>
     </>
   );

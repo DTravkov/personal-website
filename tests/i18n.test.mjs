@@ -113,3 +113,23 @@ test("every locale shows the same life scenes in the same order", async () => {
     );
   }
 });
+
+test("every locale lists the same projects and skill folders", async () => {
+  for (const locale of ["en", "ru", "kk"]) {
+    const { projects, skills } = await loadDictionary(locale);
+
+    assert.deepEqual(
+      projects.items.map((project) => project.scene),
+      ["lms", "repl", "board"],
+      locale,
+    );
+    assert.equal(skills.categories.length, 5, locale);
+    assert.equal(
+      skills.categories.reduce((sum, { items }) => sum + items.length, 0),
+      19,
+      locale,
+    );
+    assert.ok(skills.counts.includes("{folders}"), locale);
+    assert.ok(skills.counts.includes("{items}"), locale);
+  }
+});

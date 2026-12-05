@@ -176,5 +176,111 @@
         ]
       }
     ]
+  },
+  "projects": {
+    "heading": "Жобалар",
+    "items": [
+      {
+        "scene": "lms",
+        "tag": "консольдік қосымша",
+        "title": "Университетке арналған LMS",
+        "description": "Университетті басқаруға арналған консольдік жүйенің прототипі",
+        "facts": [
+          {
+            "term": "Стек",
+            "description": "Java, фреймворксіз"
+          },
+          {
+            "term": "Мәртебесі",
+            "description": "Дайын"
+          }
+        ]
+      },
+      {
+        "scene": "repl",
+        "tag": "интерпретатор",
+        "title": "Өз бағдарламалау тілім",
+        "description": "Роберт Найстромның «Crafting Interpreters» кітабы бойынша жасалған өз тілімнің интерпретаторы",
+        "facts": [
+          {
+            "term": "Стек",
+            "description": "Java"
+          },
+          {
+            "term": "Мәртебесі",
+            "description": "Әзірленуде"
+          }
+        ]
+      },
+      {
+        "scene": "board",
+        "tag": "ашық код",
+        "title": "Бірлесіп жұмыс істеуге арналған онлайн-тақта",
+        "description": "Топтық жұмысқа арналған ашық кодты вайтборд. Introduction to Open-Source курсында жасап жатырмыз",
+        "facts": [
+          {
+            "term": "Стек",
+            "description": "React, FastAPI, Redis, PostgreSQL"
+          },
+          {
+            "term": "Мәртебесі",
+            "description": "Әзірленуде"
+          }
+        ]
+      }
+    ],
+    "scenes": {
+      "lms": {
+        "title": "LMS 0.1 · университет",
+        "menu": ["Студенттер", "Курстар", "Бағалар", "Шығу"],
+        "headings": [
+          ["ID", "Студент", "Топ"],
+          ["Код", "Курс", "Кредит"],
+          ["ID", "Курс", "Үлгерім"]
+        ],
+        "log": "журнал",
+        "keys": "[j/k] таңдау  [enter] ашу  [q] шығу"
+      },
+      "board": {
+        "idea": "идея",
+        "me": "мен",
+        "friend": "дос",
+        "online": "2 желіде · ws синхрондау"
+      }
+    },
+    "githubLabel": "GitHub"
+  },
+  "skills": {
+    "heading": "Дағдылар",
+    "folderLabel": "Дағды санатын көрсету",
+    "allFolders": "барлық бума",
+    "counts": "{folders} бума · {items} тармақ",
+    "categories": [
+      {
+        "name": "Негізгі бағыт",
+        "items": ["FastAPI-дағы микросервистік бэкенд"]
+      },
+      {
+        "name": "Тілдер",
+        "items": ["Python", "Java", "JavaScript", "TypeScript"]
+      },
+      {
+        "name": "Фреймворктер",
+        "items": ["FastAPI", "Django", "Express.js", "React", "Angular"]
+      },
+      {
+        "name": "Инфрақұрылым және деректер",
+        "items": ["Docker", "PostgreSQL", "Redis", "RabbitMQ", "Celery"]
+      },
+      {
+        "name": "Инженерлік негіз",
+        "items": [
+          "Бағдарламалық қамтылым архитектурасы",
+          "Жобалау принциптері",
+          "System Design",
+          "Таза код"
+        ]
+      }
+    ]
   }
 }

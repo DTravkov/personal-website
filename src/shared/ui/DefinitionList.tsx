@@ -1,6 +1,8 @@
+import type { ReactNode } from "react";
+
 export type DefinitionItem = {
   term: string;
-  description: string;
+  description: ReactNode;
 };
 
 type DefinitionListProps = {

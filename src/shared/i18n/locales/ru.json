@@ -176,5 +176,111 @@
         ]
       }
     ]
+  },
+  "projects": {
+    "heading": "Проекты",
+    "items": [
+      {
+        "scene": "lms",
+        "tag": "консольное приложение",
+        "title": "LMS для университета",
+        "description": "Прототип консольной системы для управления университетом",
+        "facts": [
+          {
+            "term": "Стек",
+            "description": "Java без фреймворков"
+          },
+          {
+            "term": "Статус",
+            "description": "Готово"
+          }
+        ]
+      },
+      {
+        "scene": "repl",
+        "tag": "интерпретатор",
+        "title": "Свой язык программирования",
+        "description": "Интерпретатор собственного языка по книге Роберта Найстрома «Crafting Interpreters»",
+        "facts": [
+          {
+            "term": "Стек",
+            "description": "Java"
+          },
+          {
+            "term": "Статус",
+            "description": "В работе"
+          }
+        ]
+      },
+      {
+        "scene": "board",
+        "tag": "опен-сорс",
+        "title": "Онлайн-доска для совместной работы",
+        "description": "Опен-сорс вайтборд для групповой работы. Делаем на курсе Introduction to Open-Source",
+        "facts": [
+          {
+            "term": "Стек",
+            "description": "React, FastAPI, Redis, PostgreSQL"
+          },
+          {
+            "term": "Статус",
+            "description": "В работе"
+          }
+        ]
+      }
+    ],
+    "scenes": {
+      "lms": {
+        "title": "LMS 0.1 · университет",
+        "menu": ["Студенты", "Курсы", "Оценки", "Выход"],
+        "headings": [
+          ["ID", "Студент", "Группа"],
+          ["Код", "Курс", "Кредиты"],
+          ["ID", "Курс", "Прогресс"]
+        ],
+        "log": "журнал",
+        "keys": "[j/k] выбрать  [enter] открыть  [q] выход"
+      },
+      "board": {
+        "idea": "идея",
+        "me": "я",
+        "friend": "друг",
+        "online": "2 онлайн · синхронизация ws"
+      }
+    },
+    "githubLabel": "GitHub"
+  },
+  "skills": {
+    "heading": "Навыки",
+    "folderLabel": "Показать категорию навыков",
+    "allFolders": "все папки",
+    "counts": "{folders} папок · {items} пунктов",
+    "categories": [
+      {
+        "name": "Основной фокус",
+        "items": ["Микросервисный бэкенд на FastAPI"]
+      },
+      {
+        "name": "Языки",
+        "items": ["Python", "Java", "JavaScript", "TypeScript"]
+      },
+      {
+        "name": "Фреймворки",
+        "items": ["FastAPI", "Django", "Express.js", "React", "Angular"]
+      },
+      {
+        "name": "Инфраструктура и данные",
+        "items": ["Docker", "PostgreSQL", "Redis", "RabbitMQ", "Celery"]
+      },
+      {
+        "name": "Инженерная база",
+        "items": [
+          "Архитектура ПО",
+          "Принципы проектирования",
+          "System Design",
+          "Чистый код"
+        ]
+      }
+    ]
   }
 }
