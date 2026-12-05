@@ -8,6 +8,12 @@ import styles from "./life.module.css";
 
 const TILE_FPS = 15;
 
+// Text-based scenes read better with larger glyphs than drawn ones.
+const SCENE_FONT_SIZE: Partial<Record<LifeSceneId, (width: number) => number>> =
+  {
+    gamepad: (width) => (width < 260 ? 9 : 12),
+  };
+
 function tileFontSize(width: number): number {
   if (width < 260) return 7;
   return width < 400 ? 9 : 10;
@@ -31,7 +37,7 @@ export function LifeSection() {
           mountAsciiScene(canvas, {
             draw: lifeScenes[scene],
             fontFamily,
-            fontSize: tileFontSize,
+            fontSize: SCENE_FONT_SIZE[scene] ?? tileFontSize,
             fps: TILE_FPS,
             initialState: undefined,
           }).dispose,

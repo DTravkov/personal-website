@@ -4,19 +4,20 @@ import {
   fillDisc,
   fillPoly,
   fillRect,
-  glowDisc,
   gray,
   hash2D,
   lerp,
   lineWidth,
   strokePoly,
-  strokeRect,
+  strokeRing,
   type Point,
   type SceneDrawer,
 } from "@/shared/ascii/sceneDrawing";
 
 export type LifeSceneId =
   "calisthenics" | "nature" | "friends" | "pet" | "books" | "gamepad";
+
+type SceneMetrics = Parameters<SceneDrawer>[1];
 
 const TAU = Math.PI * 2;
 
@@ -110,132 +111,140 @@ const drawCalisthenics: SceneDrawer = (c, S, t) => {
   S.text(1, 2, "muscle-up", 2);
 };
 
-/** Parallax mountains, a forest, a glittering river, clouds and a sun. */
+/** Mountains with sharp ridge lines, pine forest, river sparkles, bar clouds and a red sun. */
 const drawNature: SceneDrawer = (c, S, t) => {
   const { w, h } = S;
+  const edge = lineWidth(S, 0.6);
 
-  glowDisc(c, w * 0.82, h * 0.22, h * 0.22, "rgba(255,60,60,0.55)");
-  fillDisc(c, w * 0.82, h * 0.22, h * 0.09, RED);
+  fillDisc(c, w * 0.8, h * 0.24, h * 0.1, RED);
+  strokeRing(c, w * 0.8, h * 0.24, h * 0.16, h * 0.16, 0.4, lineWidth(S, 0.4));
 
+  // Clouds are stacks of flat bars that drift sideways.
   for (let k = 0; k < 3; k += 1) {
-    const x = ((t * (8 + k * 5) + k * w * 0.4) % (w * 1.4)) - w * 0.2;
-    const y = h * (0.12 + k * 0.08);
-    for (let j = 0; j < 4; j += 1) {
-      fillDisc(
+    const x = ((t * (6 + k * 4) + k * w * 0.4) % (w * 1.3)) - w * 0.15;
+    const y = h * (0.1 + k * 0.1);
+    [3, 6, 4].forEach((width, row) => {
+      fillRect(
         c,
-        x + j * h * 0.07,
-        y + (j % 2) * h * 0.02,
-        h * (0.04 + (j % 2) * 0.015),
-        0.55,
+        x + (6 - width) * S.cw * 0.5,
+        y + row * S.ch,
+        width * S.cw,
+        S.ch * 0.8,
+        0.9,
       );
-    }
+    });
   }
 
-  const layer = (
+  const ridge = (
     base: number,
     amp: number,
     freq: number,
-    value: number,
+    fill: number,
+    line: number,
     speed: number,
   ) => {
-    c.fillStyle = gray(value);
-    c.beginPath();
-    c.moveTo(0, h);
+    const pts: Point[] = [];
     for (let x = 0; x <= w; x += 4) {
       const u = x + t * speed;
-      c.lineTo(
+      pts.push([
         x,
         h * base -
           Math.abs(Math.sin(u * freq)) * h * amp -
           Math.sin(u * freq * 2.7) * h * amp * 0.25,
-      );
+      ]);
     }
-    c.lineTo(w, h);
-    c.fill();
+    fillPoly(c, [[0, h], ...pts, [w, h]], fill);
+    strokePoly(c, pts, line, edge);
   };
-  layer(0.62, 0.3, 0.006, 0.22, 3);
-  layer(0.72, 0.2, 0.011, 0.4, 7);
+  ridge(0.6, 0.3, 0.006, 0.1, 0.7, 3);
+  ridge(0.72, 0.2, 0.011, 0.2, 1, 7);
 
-  for (let i = 0; i < 40; i += 1) {
-    const x = (((((i * w) / 26 - t * 12) % (w + 40)) + w + 40) % (w + 40)) - 20;
-    const base = h * 0.84;
-    const treeH = h * (0.12 + 0.06 * hash2D(i, 2));
+  // Pines on the near slope, each with a trunk so the edges stay hard.
+  const base = h * 0.84;
+  for (let i = 0; i < 11; i += 1) {
+    const x = (((((i * w) / 9 - t * 12) % (w + 60)) + w + 60) % (w + 60)) - 30;
+    const treeH = h * (0.15 + 0.07 * hash2D(i, 2));
     fillPoly(
       c,
       [
         [x, base - treeH],
-        [x - treeH * 0.32, base],
-        [x + treeH * 0.32, base],
+        [x - treeH * 0.3, base - treeH * 0.1],
+        [x + treeH * 0.3, base - treeH * 0.1],
       ],
-      0.62,
+      0.85,
     );
+    fillRect(c, x - 1.5, base - treeH * 0.1, 3, treeH * 0.1, 0.6);
   }
-  fillRect(c, 0, h * 0.84, w, h * 0.16, 0.12);
 
-  for (let i = 0; i < 26; i += 1) {
-    const y = h * (0.87 + 0.11 * hash2D(i, 8));
+  fillRect(c, 0, base, w, h - base, 0.14);
+  strokePoly(
+    c,
+    [
+      [0, base],
+      [w, base],
+    ],
+    1,
+    lineWidth(S, 0.5),
+  );
+
+  for (let i = 0; i < 14; i += 1) {
+    const y = h * (0.88 + 0.08 * hash2D(i, 8));
     const x = (hash2D(i, 3) * w + t * (20 + 30 * hash2D(i, 4))) % w;
-    fillRect(c, x, y, h * 0.06, 2, Math.sin(t * 3 + i) > 0.2 ? 0.95 : 0.4);
+    if (Math.sin(t * 3 + i) > 0.2) {
+      fillRect(c, x, y, S.cw * 3, S.ch * 0.45, 1);
+    }
   }
 };
 
-/** A campfire with sparks and three silhouettes around it. */
+/** A campfire with sparks, twinkling stars and three silhouettes around it. */
 const drawFriends: SceneDrawer = (c, S, t) => {
   const { w, h } = S;
   const fx = w * 0.5;
-  const fy = h * 0.78;
+  const ground = h * 0.78;
 
-  glowDisc(c, fx, fy - h * 0.1, h * 0.55, "rgba(255,70,50,0.35)");
-  fillRect(c, 0, h * 0.86, w, h * 0.14, 0.12);
-
-  const sit = (x: number, scale: number, face: number) => {
-    fillDisc(c, x, h * 0.5 * scale + h * 0.22, h * 0.07, 0.5);
-    fillPoly(
-      c,
-      [
-        [x - h * 0.1, h * 0.86],
-        [x - h * 0.07, h * 0.6],
-        [x + h * 0.07, h * 0.6],
-        [x + h * 0.12, h * 0.86],
-      ],
-      0.38,
-    );
-    fillDisc(
-      c,
-      x + face * h * 0.03,
-      h * 0.5 * scale + h * 0.22,
-      h * 0.03,
-      0.75,
-    );
-  };
-  sit(w * 0.2, 0.92, 1);
-  sit(w * 0.8, 0.92, -1);
-  sit(w * 0.34, 0.98, 1);
+  for (let i = 0; i < 22; i += 1) {
+    const x = Math.floor(hash2D(i, 31) * S.cols);
+    const y = Math.floor(hash2D(i, 32) * S.rows * 0.45);
+    S.text(x, y, Math.sin(t * 2 + i * 1.9) > 0.35 ? "+" : ".", i % 3 ? 2 : 1);
+  }
 
   strokePoly(
     c,
     [
-      [fx - h * 0.12, fy + h * 0.06],
-      [fx + h * 0.12, fy + h * 0.02],
+      [0, ground],
+      [w, ground],
     ],
-    0.45,
-    h * 0.03,
+    0.9,
+    lineWidth(S, 0.5),
+  );
+  fillRect(c, 0, ground, w, h - ground, 0.12);
+
+  // Logs under the fire.
+  strokePoly(
+    c,
+    [
+      [fx - h * 0.14, ground - h * 0.01],
+      [fx + h * 0.14, ground - h * 0.06],
+    ],
+    0.7,
+    h * 0.035,
   );
   strokePoly(
     c,
     [
-      [fx + h * 0.12, fy + h * 0.06],
-      [fx - h * 0.12, fy + h * 0.02],
+      [fx + h * 0.14, ground - h * 0.01],
+      [fx - h * 0.14, ground - h * 0.06],
     ],
-    0.45,
-    h * 0.03,
+    0.55,
+    h * 0.035,
   );
 
+  const fy = ground - h * 0.05;
   for (let i = 0; i < 6; i += 1) {
     const phase = t * 6 + i * 1.3;
-    const flameH = h * (0.18 + 0.08 * Math.sin(phase));
+    const flameH = h * (0.2 + 0.08 * Math.sin(phase));
     const flameW = h * (0.05 + 0.02 * Math.sin(phase * 1.7));
-    const ox = (i - 2.5) * h * 0.025 + Math.sin(phase * 0.8) * h * 0.01;
+    const ox = (i - 2.5) * h * 0.03 + Math.sin(phase * 0.8) * h * 0.01;
     fillPoly(
       c,
       [
@@ -243,26 +252,36 @@ const drawFriends: SceneDrawer = (c, S, t) => {
         [fx + ox + Math.sin(phase) * flameW * 0.6, fy - flameH],
         [fx + ox + flameW, fy],
       ],
-      i % 2 ? RED : "rgb(255,150,120)",
+      i % 2 ? RED : 1,
     );
   }
-  fillPoly(
-    c,
-    [
-      [fx - h * 0.04, fy],
-      [fx, fy - h * 0.12],
-      [fx + h * 0.04, fy],
-    ],
-    1,
-  );
+
+  // People sit on the ground with a gap between head and body so each reads clearly.
+  const sit = (x: number, toward: number) => {
+    const headY = ground - h * 0.3;
+    fillDisc(c, x + toward * h * 0.02, headY, h * 0.062, 0.95);
+    fillPoly(
+      c,
+      [
+        [x - h * 0.065 + toward * h * 0.03, headY + h * 0.1],
+        [x + h * 0.065 + toward * h * 0.03, headY + h * 0.1],
+        [x + h * 0.09, ground - h * 0.005],
+        [x - h * 0.09, ground - h * 0.005],
+      ],
+      0.6,
+    );
+  };
+  sit(w * 0.2, 1);
+  sit(w * 0.34, 1);
+  sit(w * 0.8, -1);
 
   for (let i = 0; i < 14; i += 1) {
     const k = (t * (0.4 + hash2D(i, 1) * 0.5) + hash2D(i, 2)) % 1;
     fillDisc(
       c,
       fx + Math.sin(k * 9 + i) * h * 0.08 * k,
-      fy - h * 0.15 - k * h * 0.6,
-      h * 0.012 * (1 - k) + 1,
+      fy - h * 0.16 - k * h * 0.5,
+      h * 0.012 * (1 - k) + 1.6,
       k < 0.6 ? RED : RED2,
     );
   }
@@ -304,119 +323,244 @@ const drawSideProjects: SceneDrawer = (c, S, t) => {
   if (Math.floor(t * 2) % 2) S.text(0, S.rows - 1, "_", 3);
 };
 
-/** An open book turning a page. */
-const drawBooks: SceneDrawer = (c, S, t) => {
-  const { w, h } = S;
-  const cx = w / 2;
-  const cy = h * 0.52;
-  const pw = Math.min(w * 0.4, h * 0.7);
-  const ph = pw * 0.72;
+type TextSegment = [start: number, length: number];
 
-  fillPoly(
-    c,
-    [
-      [cx - pw, cy - ph * 0.45],
-      [cx, cy - ph * 0.55],
-      [cx, cy + ph * 0.5],
-      [cx - pw, cy + ph * 0.6],
-    ],
-    0.75,
-  );
-  fillPoly(
-    c,
-    [
-      [cx + pw, cy - ph * 0.45],
-      [cx, cy - ph * 0.55],
-      [cx, cy + ph * 0.5],
-      [cx + pw, cy + ph * 0.6],
-    ],
-    0.75,
-  );
-  for (let i = 0; i < 6; i += 1) {
-    const y = cy - ph * 0.3 + i * ph * 0.14;
-    fillRect(c, cx - pw * 0.85, y, pw * 0.7, ph * 0.04, 0.3);
-    fillRect(c, cx + pw * 0.15, y, pw * (i === 5 ? 0.35 : 0.7), ph * 0.04, 0.3);
+/** Pseudo-text for one page: rows of "words", with a short last line per paragraph. */
+function pageLines(
+  seed: number,
+  textWidth: number,
+  rows: number,
+): TextSegment[][] {
+  const lines: TextSegment[][] = [];
+  for (let r = 0; r < rows; r += 1) {
+    const segments: TextSegment[] = [];
+    if (r % 5 !== 4) {
+      const limit =
+        r % 5 === 3
+          ? Math.floor(textWidth * (0.35 + 0.4 * hash2D(seed, r)))
+          : textWidth;
+      let pos = 0;
+      while (pos < limit) {
+        const length = Math.min(
+          limit - pos,
+          2 + Math.floor(hash2D(seed * 131 + r, pos) * 6),
+        );
+        segments.push([pos, length]);
+        pos += length + 1;
+      }
+    }
+    lines.push(segments);
   }
+  return lines;
+}
 
-  const k = (t * 0.45) % 1;
-  const angle = k * Math.PI;
-  const edge = cx + Math.cos(angle) * pw;
-  const lift = Math.sin(angle) * ph * 0.18;
-  fillPoly(
-    c,
-    [
-      [cx, cy - ph * 0.55],
-      [edge, cy - ph * 0.45 - lift],
-      [edge, cy + ph * 0.6 - lift],
-      [cx, cy + ph * 0.5],
-    ],
-    k < 0.5 ? 0.95 : 0.6,
-  );
-  fillRect(c, cx - 2, cy - ph * 0.55, 4, ph * 1.05, 0.2);
-  fillDisc(c, cx + pw * 0.75, cy + ph * 0.48, h * 0.03, RED);
+type PageGeometry = {
+  /** Column next to the spine. */
+  anchor: number;
+  /** 1 for a page on the right of the spine, -1 for one on the left. */
+  direction: 1 | -1;
+  /** Columns currently visible (a page mid-turn is narrower than `full`). */
+  visible: number;
+  full: number;
+  top: number;
+  rows: number;
+  seed: number;
+  hideBelow: boolean;
 };
 
-/** A snake on a small screen above a gamepad with pressed buttons. */
-const drawGamepad: SceneDrawer = (c, S, t) => {
-  const { w, h } = S;
-  const cx = w / 2;
-  const sy = h * 0.06;
-  const sw = Math.min(w * 0.5, h * 0.75);
-  const sh = h * 0.36;
+/** One book page as text: frame, lines of words and a page number. */
+function writePage(S: SceneMetrics, page: PageGeometry) {
+  const { anchor, direction, visible, full, top, rows, seed } = page;
+  if (visible < 2) return;
 
-  strokeRect(c, cx - sw / 2, sy, sw, sh, 0.7, lineWidth(S, 0.4));
-  const grid = 12;
-  const cell = Math.min(sw, sh) / grid;
-  const gx0 = cx - (grid * cell) / 2;
-  const gy0 = sy + (sh - grid * cell) / 2;
-  for (let i = 0; i < 7; i += 1) {
-    const k = Math.floor(t * 6) - i;
-    const a = k * 0.5;
-    const x = Math.round(5.5 + Math.cos(a * 0.7) * 4);
-    const y = Math.round(5.5 + Math.sin(a) * 3.5);
-    fillRect(
-      c,
-      gx0 + x * cell,
-      gy0 + y * cell,
-      cell * 0.9,
-      cell * 0.9,
-      i === 0 ? 1 : 0.6,
-    );
-  }
-  fillRect(c, gx0 + 8 * cell, gy0 + 2 * cell, cell * 0.9, cell * 0.9, RED);
+  const first = direction === 1 ? anchor : anchor - visible + 1;
+  const bottom = top + rows - 1;
+  const scale = visible / full;
 
-  const py = h * 0.72;
-  const pw = Math.min(w * 0.8, h * 1.1);
-  const ph = h * 0.36;
-  c.fillStyle = gray(0.45);
-  c.beginPath();
-  c.ellipse(cx - pw * 0.32, py + ph * 0.1, pw * 0.2, ph * 0.5, 0.3, 0, TAU);
-  c.ellipse(cx + pw * 0.32, py + ph * 0.1, pw * 0.2, ph * 0.5, -0.3, 0, TAU);
-  c.fill();
-  fillRect(c, cx - pw * 0.34, py - ph * 0.35, pw * 0.68, ph * 0.6, 0.45);
+  if (page.hideBelow) S.blank(first, top, visible, rows);
 
-  const dx = cx - pw * 0.3;
-  const dy = py - ph * 0.05;
-  const ds = ph * 0.12;
-  fillRect(c, dx - ds * 1.5, dy - ds / 2, ds * 3, ds, 0.1);
-  fillRect(c, dx - ds / 2, dy - ds * 1.5, ds, ds * 3, 0.1);
+  S.text(first, top, "-".repeat(visible), 0);
+  S.text(first, bottom, "-".repeat(visible), 0);
+  const edge = direction === 1 ? first + visible - 1 : first;
+  for (let y = top; y <= bottom; y += 1) S.text(edge, y, "|", 0);
 
-  const pressed = Math.floor(t * 3) % 4;
-  const buttons: Point[] = [
-    [0, -1],
-    [-1, 0],
-    [1, 0],
-    [0, 1],
-  ];
-  buttons.forEach(([ax, ay], i) => {
-    fillDisc(
-      c,
-      cx + pw * 0.3 + ax * ds * 1.4,
-      dy + ay * ds * 1.4,
-      ds * 0.6,
-      i === pressed ? RED : 0.12,
-    );
+  const textWidth = full - 4;
+  const lines = pageLines(seed, textWidth, rows - 4);
+  lines.forEach((segments, r) => {
+    segments.forEach(([start, length]) => {
+      const from = Math.round((2 + start) * scale);
+      const span = Math.min(
+        Math.max(1, Math.round(length * scale)),
+        visible - 2 - from,
+      );
+      if (span < 1) return;
+      const x =
+        direction === 1 ? first + from : first + visible - 1 - from - span + 1;
+      S.text(x, top + 2 + r, "=".repeat(span), r === 0 ? 0 : 1);
+    });
   });
+
+  const label = String(seed + 1);
+  if (scale > 0.6) {
+    const mid = first + Math.floor((visible - label.length) / 2);
+    S.text(mid, bottom - 1, label, 2);
+  }
+}
+
+/** An open book with text on both pages that turns a page every few seconds. */
+const drawBooks: SceneDrawer = (_c, S, t) => {
+  const reserved = 3; // rows left clear for the tile caption
+  const rows = S.rows - reserved - 2;
+  const pageCols = Math.min(
+    Math.floor(rows * 1.5),
+    Math.floor((S.cols - 4) / 2),
+  );
+  if (pageCols < 10 || rows < 8) return;
+
+  const spine = Math.floor(S.cols / 2);
+  const top = 1;
+  const period = 4.5;
+  const flipTime = 1.3;
+  const spread = Math.floor(t / period);
+  const inPeriod = t % period;
+  const flip =
+    inPeriod >= period - flipTime
+      ? (inPeriod - (period - flipTime)) / flipTime
+      : -1;
+  const turning = flip >= 0;
+
+  const page = (
+    direction: 1 | -1,
+    seed: number,
+    visible = pageCols,
+    hideBelow = false,
+  ): PageGeometry => ({
+    anchor: spine + direction,
+    direction,
+    visible,
+    full: pageCols,
+    top,
+    rows,
+    seed,
+    hideBelow,
+  });
+
+  writePage(S, page(-1, spread * 2));
+  writePage(S, page(1, turning ? (spread + 1) * 2 + 1 : spread * 2 + 1));
+
+  for (let y = top; y < top + rows; y += 1) S.text(spine, y, "|", 0);
+  S.text(spine, top, "+", 0);
+  S.text(spine, top + rows - 1, "+", 0);
+
+  // Red ribbon hanging out of the bottom of the right page.
+  const ribbon = spine + pageCols - 5;
+  for (let y = top + rows - 4; y <= top + rows; y += 1)
+    S.text(ribbon, y, "||", 3);
+  S.text(ribbon, top + rows + 1, "\\/", 3);
+
+  if (turning) {
+    const angle = flip * Math.PI;
+    const visible = Math.round(pageCols * Math.abs(Math.cos(angle)));
+    if (flip < 0.5) writePage(S, page(1, spread * 2 + 1, visible, true));
+    else writePage(S, page(-1, (spread + 1) * 2, visible, true));
+  }
+};
+
+/** Index of the cell at `step` along a cycle that visits every cell of a gw×gh grid (gh even). */
+function cyclePosition(
+  step: number,
+  gw: number,
+  gh: number,
+): [x: number, y: number] {
+  const length = gw * gh;
+  const i = ((step % length) + length) % length;
+
+  if (i < gw) return [i, 0];
+
+  const body = i - gw;
+  const rowCells = gw - 1;
+  const bodyCells = rowCells * (gh - 1);
+  if (body < bodyCells) {
+    const row = 1 + Math.floor(body / rowCells);
+    const offset = body % rowCells;
+    // Odd rows run right to left, even rows left to right, never touching column 0.
+    return row % 2 === 1 ? [gw - 1 - offset, row] : [1 + offset, row];
+  }
+
+  // Back up the free left column to the start.
+  return [0, gh - 1 - (body - bodyCells)];
+}
+
+const SNAKE_SPEED = 9;
+const CELL_COLS = 2;
+
+/** An auto-playing snake on a bordered text screen, with arrows showing its heading. */
+const drawVideoGame: SceneDrawer = (_c, S, t) => {
+  const reserved = 3; // rows left clear for the tile caption
+  const fieldCols = S.cols - 2;
+  const gw = Math.floor(fieldCols / CELL_COLS);
+  const gh = Math.floor((S.rows - 1 - 2 - reserved) / 2) * 2;
+  if (gw < 4 || gh < 2) return;
+
+  const left = Math.floor((S.cols - gw * CELL_COLS - 2) / 2);
+  const top = 1;
+  const originX = left + 1;
+  const originY = top + 1;
+  const cellAt = (x: number, y: number): [number, number] => [
+    originX + x * CELL_COLS,
+    originY + y,
+  ];
+
+  // Screen frame.
+  const width = gw * CELL_COLS + 2;
+  S.text(left, top, `+${"-".repeat(width - 2)}+`, 2);
+  S.text(left, top + gh + 1, `+${"-".repeat(width - 2)}+`, 2);
+  for (let y = 0; y < gh; y += 1) {
+    S.text(left, originY + y, "|", 2);
+    S.text(left + width - 1, originY + y, "|", 2);
+  }
+
+  // Faint grid so the empty field still reads as a screen.
+  for (let y = 0; y < gh; y += 1) {
+    for (let x = 0; x < gw; x += 1) {
+      const [cx, cy] = cellAt(x, y);
+      S.text(cx, cy, ".", 4);
+    }
+  }
+
+  const length = gw * gh;
+  const step = Math.floor(t * SNAKE_SPEED);
+  const stride = Math.floor(length / 5) + 3;
+  const firstFood = Math.floor(length / 3);
+  const eaten = Math.max(0, Math.floor((step - firstFood) / stride) + 1);
+  const foodStep = firstFood + eaten * stride;
+  const snakeLength = 4 + (eaten % 10);
+
+  const [fx, fy] = cyclePosition(foodStep, gw, gh);
+  const [foodX, foodY] = cellAt(fx, fy);
+  S.text(foodX, foodY, Math.floor(t * 3) % 2 ? "<>" : "()", 3);
+
+  for (let k = snakeLength - 1; k >= 0; k -= 1) {
+    const [x, y] = cyclePosition(step - k, gw, gh);
+    const [cx, cy] = cellAt(x, y);
+    if (k === 0) S.text(cx, cy, "@@", 0);
+    else if (k >= snakeLength - 2) S.text(cx, cy, "::", 2);
+    else S.text(cx, cy, "##", 1);
+  }
+
+  // Heading of the snake drives the arrow keys.
+  const head = cyclePosition(step, gw, gh);
+  const next = cyclePosition(step + 1, gw, gh);
+  const dx = next[0] - head[0];
+  const dy = next[1] - head[1];
+  const heading = dx > 0 ? 3 : dx < 0 ? 0 : dy > 0 ? 2 : 1;
+  const keys = ["[<]", "[^]", "[v]", "[>]"];
+  const keysCol = left + width - keys.length * 4 + 1;
+  keys.forEach((key, i) => {
+    S.text(keysCol + i * 4, 0, key, i === heading ? 3 : 2);
+  });
+
+  S.text(left, 0, `score ${String(eaten % 1000).padStart(3, "0")}`, 1);
 };
 
 export const lifeScenes: Record<LifeSceneId, SceneDrawer> = {
@@ -425,7 +569,7 @@ export const lifeScenes: Record<LifeSceneId, SceneDrawer> = {
   friends: drawFriends,
   pet: drawSideProjects,
   books: drawBooks,
-  gamepad: drawGamepad,
+  gamepad: drawVideoGame,
 };
 
 export function isLifeSceneId(value: string): value is LifeSceneId {
