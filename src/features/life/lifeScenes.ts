@@ -11,20 +11,12 @@ import {
   lineWidth,
   strokePoly,
   strokeRect,
-  strokeRing,
   type Point,
   type SceneDrawer,
 } from "@/shared/ascii/sceneDrawing";
 
 export type LifeSceneId =
-  | "calisthenics"
-  | "nature"
-  | "friends"
-  | "pet"
-  | "books"
-  | "orbits"
-  | "gamepad"
-  | "guitar";
+  "calisthenics" | "nature" | "friends" | "pet" | "books" | "gamepad";
 
 const TAU = Math.PI * 2;
 
@@ -364,44 +356,6 @@ const drawBooks: SceneDrawer = (c, S, t) => {
   fillDisc(c, cx + pw * 0.75, cy + ph * 0.48, h * 0.03, RED);
 };
 
-/** Orbits around a glowing core with occasional flashes. */
-const drawOrbits: SceneDrawer = (c, S, t) => {
-  const { w, h } = S;
-  const cx = w / 2;
-  const cy = h / 2;
-  const R = Math.min(w, h * 1.6) * 0.38;
-
-  glowDisc(c, cx, cy, R * 0.5, "rgba(255,50,50,0.6)");
-  fillDisc(c, cx, cy, R * 0.12, RED);
-
-  for (let k = 0; k < 3; k += 1) {
-    const rot = k * 1.05 + t * 0.15;
-    const tilt = 0.32;
-    strokeRing(c, cx, cy, R, R * tilt, 0.35, lineWidth(S, 0.35), rot);
-    const a = t * (1.2 + k * 0.4) + k * 2;
-    const ex = Math.cos(a) * R;
-    const ey = Math.sin(a) * R * tilt;
-    const x = cx + ex * Math.cos(rot) - ey * Math.sin(rot);
-    const y = cy + ex * Math.sin(rot) + ey * Math.cos(rot);
-    const front = Math.sin(a) > 0;
-    fillDisc(c, x, y, R * (front ? 0.09 : 0.06), front ? 1 : 0.5);
-  }
-
-  const flash = (t * 0.7) % 1;
-  if (flash < 0.2) {
-    const radius = R * 0.2 + flash * R * 3;
-    strokeRing(
-      c,
-      cx,
-      cy,
-      radius,
-      radius * 0.6,
-      `rgba(255,60,60,${1 - flash * 5})`,
-      lineWidth(S, 0.4),
-    );
-  }
-};
-
 /** A snake on a small screen above a gamepad with pressed buttons. */
 const drawGamepad: SceneDrawer = (c, S, t) => {
   const { w, h } = S;
@@ -465,76 +419,13 @@ const drawGamepad: SceneDrawer = (c, S, t) => {
   });
 };
 
-/** A fretboard with strings that vibrate after a pluck and sound rings. */
-const drawGuitar: SceneDrawer = (c, S, t) => {
-  const { w, h } = S;
-  const y0 = h * 0.3;
-  const y1 = h * 0.7;
-  const nx = w * 0.04;
-  const ex = w * 0.72;
-
-  fillRect(c, nx, y0, ex - nx, y1 - y0, 0.16);
-  for (let f = 0; f < 10; f += 1) {
-    const x =
-      nx + ((ex - nx) * (1 - Math.pow(0.84, f + 1))) / (1 - Math.pow(0.84, 11));
-    fillRect(c, x, y0, 3, y1 - y0, 0.5);
-    if ([2, 4, 6, 8].includes(f)) {
-      fillDisc(c, x - (ex - nx) * 0.03, (y0 + y1) / 2, h * 0.018, 0.4);
-    }
-  }
-  fillDisc(c, w * 0.88, (y0 + y1) / 2, h * 0.24, 0.12);
-  strokeRing(
-    c,
-    w * 0.88,
-    (y0 + y1) / 2,
-    h * 0.24,
-    h * 0.24,
-    0.5,
-    lineWidth(S, 0.5),
-  );
-
-  const plucked = Math.floor(t * 1.5) % 6;
-  const age = (t * 1.5) % 1;
-  for (let s = 0; s < 6; s += 1) {
-    const y = y0 + ((y1 - y0) * (s + 0.5)) / 6;
-    const amp = s === plucked ? h * 0.05 * Math.exp(-age * 3) : 0;
-    const pts: Point[] = [];
-    for (let x = nx; x <= w; x += 4) {
-      const u = (x - nx) / (w - nx);
-      pts.push([x, y + amp * Math.sin(u * Math.PI) * Math.sin(t * 60 + s)]);
-    }
-    strokePoly(
-      c,
-      pts,
-      s === plucked && age < 0.5 ? RED : 0.75 - s * 0.05,
-      Math.max(1.5, h * (0.006 + s * 0.002)),
-    );
-  }
-
-  for (let i = 0; i < 3; i += 1) {
-    const k = (age + i / 3) % 1;
-    const r = h * 0.24 + k * h * 0.3;
-    strokeRing(
-      c,
-      w * 0.88,
-      (y0 + y1) / 2,
-      r,
-      r,
-      `rgba(255,60,60,${(1 - k) * 0.8})`,
-      lineWidth(S, 0.3),
-    );
-  }
-};
-
 export const lifeScenes: Record<LifeSceneId, SceneDrawer> = {
   calisthenics: drawCalisthenics,
   nature: drawNature,
   friends: drawFriends,
   pet: drawSideProjects,
   books: drawBooks,
-  orbits: drawOrbits,
   gamepad: drawGamepad,
-  guitar: drawGuitar,
 };
 
 export function isLifeSceneId(value: string): value is LifeSceneId {

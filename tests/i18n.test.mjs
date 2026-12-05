@@ -99,16 +99,15 @@ test("every locale shows the same life scenes in the same order", async () => {
     "friends",
     "pet",
     "books",
-    "orbits",
     "gamepad",
-    "guitar",
   ];
 
   for (const locale of ["en", "ru", "kk"]) {
     const { life } = await loadDictionary(locale);
 
+    assert.equal(life.groups.length, 2, locale);
     assert.deepEqual(
-      life.tiles.map((tile) => tile.scene),
+      life.groups.flatMap((group) => group.tiles.map((tile) => tile.scene)),
       expectedScenes,
       locale,
     );

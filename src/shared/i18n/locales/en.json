@@ -29,7 +29,7 @@
       "about": "About",
       "education": "Education",
       "courses": "Courses",
-      "life": "Outside class",
+      "life": "Interests",
       "projects": "Projects",
       "plans": "Plans",
       "contacts": "Contact"
@@ -137,40 +137,43 @@
     ]
   },
   "life": {
-    "heading": "Outside class",
-    "summary": "I do calisthenics, spend time outdoors and with friends. On quiet evenings I work on side projects, read, try new tech or play video games. I play guitar and want to learn piano next.",
-    "tiles": [
+    "heading": "Interests",
+    "groups": [
       {
-        "scene": "calisthenics",
-        "label": "calisthenics"
+        "label": "Active",
+        "text": "I do calisthenics, get outdoors whenever I can, and spend a lot of time with friends.",
+        "tiles": [
+          {
+            "scene": "calisthenics",
+            "label": "calisthenics"
+          },
+          {
+            "scene": "nature",
+            "label": "nature"
+          },
+          {
+            "scene": "friends",
+            "label": "friends"
+          }
+        ]
       },
       {
-        "scene": "nature",
-        "label": "nature"
-      },
-      {
-        "scene": "friends",
-        "label": "friends"
-      },
-      {
-        "scene": "pet",
-        "label": "side projects"
-      },
-      {
-        "scene": "books",
-        "label": "books"
-      },
-      {
-        "scene": "orbits",
-        "label": "new tech"
-      },
-      {
-        "scene": "gamepad",
-        "label": "video games"
-      },
-      {
-        "scene": "guitar",
-        "label": "guitar"
+        "label": "Evenings",
+        "text": "When it’s quiet I work on side projects, read, try new technologies or play video games.",
+        "tiles": [
+          {
+            "scene": "pet",
+            "label": "side projects"
+          },
+          {
+            "scene": "books",
+            "label": "books"
+          },
+          {
+            "scene": "gamepad",
+            "label": "video games"
+          }
+        ]
       }
     ]
   }

@@ -14,6 +14,12 @@ export type LifeTileCopy = {
   label: string;
 };
 
+export type LifeGroupCopy = {
+  label: string;
+  text: string;
+  tiles: LifeTileCopy[];
+};
+
 export type DictionaryFact = {
   term: string;
   description: string;
@@ -106,7 +112,6 @@ export type Dictionary = {
   };
   life: {
     heading: string;
-    summary: string;
-    tiles: LifeTileCopy[];
+    groups: LifeGroupCopy[];
   };
 };
