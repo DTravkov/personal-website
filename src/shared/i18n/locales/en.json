@@ -1,0 +1,19 @@
+{
+  "metadata": {
+    "title": "Demid Travkov | Personal website",
+    "description": "Personal website of Demid Travkov."
+  },
+  "home": {
+    "title": "Personal website",
+    "summary": "Welcome to my personal website."
+  },
+  "languageSwitcher": {
+    "label": "Choose language",
+    "announcement": "Language changed to {language}."
+  },
+  "languages": {
+    "en": "English",
+    "ru": "Russian",
+    "kk": "Kazakh"
+  }
+}

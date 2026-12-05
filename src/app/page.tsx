@@ -1,9 +1,5 @@
-import styles from "./page.module.css";
+import { HomeContent } from "@/features/home/HomeContent";
 
 export default function Home() {
-  return (
-    <main className={styles.main}>
-      <h1>Personal website</h1>
-    </main>
-  );
+  return <HomeContent />;
 }
