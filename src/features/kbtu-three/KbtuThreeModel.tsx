@@ -230,8 +230,7 @@ function loadKbtuData(): Promise<KbtuAsciiData> {
           );
         }
       };
-      script.onerror = () =>
-        reject(new Error("Unable to load /data/kbtu.js"));
+      script.onerror = () => reject(new Error("Unable to load /data/kbtu.js"));
       document.head.append(script);
     }).catch((error: unknown) => {
       kbtuDataPromise = undefined;

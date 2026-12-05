@@ -1279,43 +1279,6 @@ export function PortraitThreeModel({
     };
   }, []);
 
-  // const heroContent = (
-  //   <div
-  //     ref={heroRef}
-  //     className={children ? `${styles.hero} ${styles.heroHud}` : styles.hero}
-  //     data-theme="dark"
-  //   >
-  //     <canvas ref={fieldRef} className={styles.heroCanvas} aria-hidden="true" />
-  //     <div ref={glHostRef} className={styles.heroGl} aria-hidden="true" />
-  //     {children}
-  //     <figure className={styles.portrait}>
-  //       <div
-  //         ref={boxRef}
-  //         className={styles.portraitBox}
-  //         role="img"
-  //         aria-label={portraitLabel}
-  //       >
-  //         <span className={`${styles.tick} ${styles.t1}`} aria-hidden="true">
-  //           +
-  //         </span>
-  //         <span className={`${styles.tick} ${styles.t2}`} aria-hidden="true">
-  //           +
-  //         </span>
-  //         <span className={`${styles.tick} ${styles.t3}`} aria-hidden="true">
-  //           +
-  //         </span>
-  //         <span className={`${styles.tick} ${styles.t4}`} aria-hidden="true">
-  //           +
-  //         </span>
-  //       </div>
-  //     </figure>
-  //   </div>
-  // );
-
-  // if (!standalone) {
-  //   return heroContent;
-  // }
-
   const heroContent = (
     <div
       ref={heroRef}
