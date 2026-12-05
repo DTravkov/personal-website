@@ -1,6 +1,5 @@
-import { PortraitModel } from "@/features/portrait-model/PortraitModel";
+import { PortraitThreeModel } from "@/features/portrait-three/PortraitThreeModel";
 
 export default function Home() {
-
-  return <div><PortraitModel></PortraitModel></div>;
+  return <PortraitThreeModel/>;
 }

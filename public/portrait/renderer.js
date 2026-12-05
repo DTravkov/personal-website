@@ -3,7 +3,7 @@
   "use strict";
   const root = document.documentElement;
   const mqReduce = matchMedia("(prefers-reduced-motion: reduce)");
-  // Кэш: reduced() зовут в каждом кадре каждого холста.
+  
   let isReduced = mqReduce.matches;
   mqReduce.addEventListener("change", (e) => {
     isReduced = e.matches;
@@ -21,10 +21,10 @@
     const n = parseInt(hex.slice(1), 16);
     return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`;
   };
-  // Шрифт не меняется за жизнь страницы: читаем переменную один раз, а не getComputedStyle в каждом кадре.
+  
   let mono = "";
   const MONO = () => mono || (mono = css("--font-family-mono"));
-  // Строки, которые рисует или вставляет JS (2h). Тексты страницы переведены в en.html и kk.html (scripts/proto-i18n.py).
+  
   const LANG = ["en", "kk"].includes(root.lang) ? root.lang : "ru";
   const I18N = {
     ru: {
@@ -121,10 +121,10 @@
       new Promise((r) => setTimeout(r, 1500)),
     ]);
 
-  // Одна петля прокрутки: всё, что зависит от scrollY, считается в одном rAF.
+  
   const onScroll = new Set();
   let scrollRaf = 0;
-  // Плавный скролл вызывает scrollTick сам сразу после scrollTo; событие scroll в том же положении второй раз не считает.
+  
   let lastY = NaN,
     lastH = 0,
     scrollAt = -1e9;
@@ -147,16 +147,16 @@
     cancelAnimationFrame(scrollRaf);
     scrollRaf = requestAnimationFrame(() => scrollTick(true));
   });
-  // Пока страница едет, фоновые ASCII-холсты рисуют не чаще 12 кадров в секунду: видеокарта занята прокруткой,
-  // переходами и появлением текста, а глаз в движении разницы не видит. Через 200 мс после остановки — снова полная частота.
+  
+  
   const SCROLL_FPS = 12;
   const capFps = (f) =>
     performance.now() - scrollAt < 200 ? Math.min(f, SCROLL_FPS) : f;
 
-  /* ================= портрет в объёме и наведение как у 6g (07, 3.c, прототип 2c) ================= */
-  // Портрет — облако глифов с глубиной из scripts/ascii-depth.py. Голова поворачивается за курсором (λ = 3/с, как камера 6g),
-  // покачивается и «дышит», свет идёт от курсора. Наведение повторяет модель 6g-studio: поле 240 × 240 поверх экрана,
-  // мазок смещает картинку портрета и прибавляет к ней цвет по скорости. Код свой, числа — из их бандла (03, 07).
+  
+  
+  
+  
   const P = window.PORTRAIT;
   const RAMP = P.ramp,
     EDGE = P.edgeGlyphs,
@@ -183,11 +183,11 @@
         if (l > 0) filled++;
       }
     }
-    // Точки от дальних к ближним: порядок считаем один раз, при поворотах до ±15° он не ломается.
+    
     const pts = [];
     for (let i = 0; i < n; i++) if (L[i] > 0) pts.push(i);
     pts.sort((a, b) => D[a] - D[b]);
-    // Нормали из глубины для света.
+    
     const NX = new Float32Array(n),
       NY = new Float32Array(n),
       NZ = new Float32Array(n);
@@ -223,7 +223,7 @@
   }
   const GLYPHS = RAMP.slice(1) + EDGE.slice(1);
   const GI = new Map([...GLYPHS].map((g, i) => [g, i]));
-  // Живое поле за портретом: шрифт, высота строки, глифы по яркости, тёмные ступени, радиус подсветки у курсора.
+  
   const FIELD = {
     font: 13,
     ch: 18,
@@ -233,7 +233,7 @@
     tiers: ["#1d1d20", "#28282c", "#35353a", "#45454c", "#5e5e66"],
     radius: 180,
   };
-  // Объём (план 2c, A2).
+  
   const VOL = {
     yaw: 15,
     pitch: 8,
@@ -245,7 +245,7 @@
     depth: 0.35,
     focal: 2.2,
   };
-  // Наведение 6g: числа из их бандла. Масштаб 0,6, сетка round(202 / (0,6 · 1,4)) = 240.
+  
   const TRAIL = {
     scale: 0.6,
     grid: 240,
@@ -269,7 +269,7 @@
   const TRAIL_RAMP = ["#ff4242", "#ff429e", "#ff295e"];
   const DEG = Math.PI / 180;
 
-  // Поле следа на CPU: R, G — смещение, B — сила. Считаем и заливаем в текстуру только изменённую рамку.
+  
   function createTrail() {
     const G = TRAIL.grid,
       s = G * TRAIL.brush * TRAIL.scale;
@@ -281,7 +281,7 @@
       prev = null,
       on = false;
     const changed = { x0: 0, x1: G - 1, y0: 0, y1: G - 1 };
-    // Щели крестом по осям кисти, кроме диагоналей: отсюда «лепестки» мазка.
+    
     const mask = (a, b) => {
       const axis = Math.abs(a) <= TRAIL.gap || Math.abs(b) <= TRAIL.gap ? 1 : 0;
       const d1 = 1 - Math.abs((a - b) * Math.SQRT1_2) >= TRAIL.diag ? 1 : 0;
@@ -289,7 +289,7 @@
       return Math.min(1, 1 - axis + Math.min(1, d1 + d2));
     };
     function stamp(px, py, vx, vy, frames, w) {
-      // px, py — 0..2 сверху вниз; в текстуре ось y идёт снизу вверх.
+      
       const cx = px * 0.5 * G - s * 0.5,
         cy = (2 - py) * 0.5 * G + s * 0.5;
       const ux = TRAIL.speed * vx,
@@ -322,7 +322,7 @@
           if (wgt <= 0) continue;
           const p = TRAIL.k * TRAIL.strength * wgt * f * frames * w,
             o = 4 * (x + G * y);
-          // Картинка тянется вслед за курсором по обеим осям.
+          
           data[o] -= p * dx;
           data[o + 1] -= p * dy;
           data[o + 2] = Math.min(1, data[o + 2] + p);
@@ -338,7 +338,7 @@
       reset() {
         prev = null;
       },
-      // ptr — {x, y} в 0..2 или null; near — рамка портрета с запасом, в 0..2.
+      
       update(dt, ptr, near) {
         changed.x0 = changed.y0 = G;
         changed.x1 = changed.y1 = -1;
@@ -393,7 +393,7 @@
     };
   }
 
-  // Пятна ореола: два слоя value noise по сетке ячеек, плывут в разные стороны.
+  
   const GLSL_SHIM = `
   float h21(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
   float vn(vec2 p) { vec2 i = floor(p), f = fract(p), u = f * f * (3.0 - 2.0 * f); return mix(mix(h21(i), h21(i + vec2(1.0, 0.0)), u.x), mix(h21(i + vec2(0.0, 1.0)), h21(i + vec2(1.0, 1.0)), u.x), u.y); }
@@ -448,11 +448,11 @@
     vec2 c = (sp - uCell * 0.5) * uDpr - uPad + uSlot * 0.5;
     gl_Position = vec4(c.x / uRes.x * 2.0 - 1.0, 1.0 - c.y / uRes.y * 2.0, 0.0, 1.0);
     gl_PointSize = max(uSlot.x, uSlot.y);
-    // Проход ореола: только яркие глифы, точка крупнее.
+    
     if (uHalo > 0.0) { if (lvl < uN * 0.55 && ci < 6.5) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); gl_PointSize = 0.0; } else gl_PointSize *= uHalo; }
   }`;
-  // Ореол (glow): мягкий диск под глифом, аддитивно. Сила зависит от яркости глифа.
-  // Сила ореола неравномерна: пятна (vShim) медленно плывут по фигуре, glow «переливается» (план 2f).
+  
+  
   const FS_HALO = `#version 300 es
   precision highp float;
   in vec2 vGlyph; in float vAlpha; in float vShim;
@@ -479,7 +479,7 @@
   }`;
   const VS_QUAD = `#version 300 es
   in vec2 aPos; void main() { gl_Position = vec4(aPos, 0.0, 1.0); }`;
-  // Композит как у 6g: поле размыто 9 отсчётами, картинка читается со сдвигом, цвет по скорости прибавляется к видимому цвету.
+  
   const FS_COMPOSITE = `#version 300 es
   precision highp float;
   uniform sampler2D uAvatar, uTrail; uniform vec2 uViewport; uniform float uOn, uBlur, uWarp;
@@ -506,8 +506,8 @@
     if (a.a < 0.002) discard;
     vec3 rgb = a.rgb / a.a;
     if (on) {
-      // Глифы почти белые, и простое сложение упирается в белый. Под следом глиф сначала темнеет
-      // до тона фигуры 6g (~0,25 яркости), потом прибавляется их цвет: выходит тот же лососево-красный.
+      
+      
       float t = smoothstep(0.0, 0.12, f.b);
       rgb = mix(rgb, rgb * 0.3, t);
       rgb = clamp(rgb + trailColor(f.b), 0.0, 1.0);
@@ -534,7 +534,7 @@
       const p = gl.createProgram();
       gl.attachShader(p, sh(gl.VERTEX_SHADER, vs));
       gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs));
-      // Одинаковые слоты атрибутов у точек и ореола: оба рисуются одним VAO.
+      
       ["aCell", "aD", "aN", "aLE", "aR", "aPart", "aPos"].forEach((nm, i) =>
         gl.bindAttribLocation(p, i, nm),
       );
@@ -564,12 +564,12 @@
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       return t;
     };
-    // Точки.
+    
     const vaoP = gl.createVertexArray(),
       bufP = gl.createBuffer();
     gl.bindVertexArray(vaoP);
     gl.bindBuffer(gl.ARRAY_BUFFER, bufP);
-    // Ореол рисуется тем же VAO: атрибуты обеих программ на одних и тех же слотах.
+    
     [
       ["aCell", 2, 0],
       ["aD", 1, 2],
@@ -584,7 +584,7 @@
       const lh = gl.getAttribLocation(halo.p, nm);
       if (lh >= 0 && lh !== loc) throw new Error("ореол: атрибуты не совпали");
     });
-    // Квад на весь экран.
+    
     const vaoQ = gl.createVertexArray(),
       bufQ = gl.createBuffer();
     gl.bindVertexArray(vaoQ);
@@ -734,7 +734,7 @@
         gl.pixelStorei(gl.UNPACK_SKIP_ROWS, 0);
       },
       draw(u, trailOn) {
-        // Проход 1: портрет в текстуру.
+        
         gl.bindFramebuffer(gl.FRAMEBUFFER, fbo);
         gl.viewport(0, 0, canvas.width, canvas.height);
         gl.clearColor(0, 0, 0, 0);
@@ -765,7 +765,7 @@
         gl.uniform1f(U.uHalo, 0);
         gl.bindVertexArray(vaoP);
         if (count) gl.drawArrays(gl.POINTS, 0, count);
-        // Ореол поверх, аддитивно: те же точки, крупнее и мягче (glow, план 2e).
+        
         if (u.halo && count) {
           gl.useProgram(halo.p);
           const H = halo.U;
@@ -800,7 +800,7 @@
           gl.drawArrays(gl.POINTS, 0, count);
           gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
         }
-        // Проход 2: композит со следом на экран.
+        
         gl.bindFramebuffer(gl.FRAMEBUFFER, null);
         gl.viewport(0, 0, canvas.width, canvas.height);
         gl.clear(gl.COLOR_BUFFER_BIT);
@@ -819,9 +819,9 @@
     };
   }
 
-  /* ================= живое ASCII-поле (hero, сплэш, КБТУ, лого) ================= */
-  // Сетка символов на весь холст, две медленные волны идут по диагонали и «переливаются». У курсора ярче,
-  // редкие красные искры со свечением. mask(px, py) → 0..1 приглушает поле (под портретом). strength — общая яркость.
+  
+  
+  
   function createField(canvas, { strength = 1, mask = null } = {}) {
     const ctx = canvas.getContext("2d");
     let f = null,
@@ -857,7 +857,7 @@
       f.tr = new Uint8Array(f.cols);
       f.any = new Uint8Array(10);
     }
-    // ptr — {x, y} в пикселях холста или null. force — весь кадр сразу (статичный кадр, первый кадр).
+    
     function draw(t, force, ptr) {
       if (!f) return false;
       if (!force && t - f.last < 1000 / capFps(FIELD.fps)) return false;
@@ -865,7 +865,7 @@
       const t0 = performance.now(),
         s = t / 1000;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      // Через строку на третью: за кадр перерисовывается треть строк, каждая обновляется 8 раз в секунду. Волны медленные, глазу не заметно.
+      
       const L = force ? 1 : FIELD.interlace,
         ph = force ? 0 : (f.ph = (f.ph + 1) % L);
       if (L === 1) ctx.clearRect(0, 0, W, H);
@@ -924,7 +924,7 @@
           ctx.fillStyle = FIELD.tiers[k];
           ctx.fillText(line, 0, y * FIELD.ch);
         }
-        // Свечение только у красных искр и по одному знаку: размытие строки во всю ширину стоило ~8 мс на кадр.
+        
         if (any[RED]) {
           ctx.fillStyle = "#e84e53";
           ctx.shadowColor = "rgba(232,78,83,0.9)";
@@ -939,7 +939,7 @@
     }
     return { layout, draw };
   }
-  // Поле со своим циклом: рисует, только пока видно и не закрыто следующей секцией. pointerEl — откуда брать курсор.
+  
   function createFieldLayer(
     canvas,
     { strength = 0.6, pointerEl = null, mask = null } = {},
@@ -1100,7 +1100,7 @@
       }
       trail.reset();
     }
-    // Живое поле (createField): под портретом приглушено эллипсом по рамке с мягким краем.
+    
     const field = createField(starCanvas, {
       mask: (px, py) => {
         const dx = (px - (PX + PW / 2)) / (PW * 0.52),
@@ -1113,7 +1113,7 @@
     }
     const drawField = (t, force) =>
       field.draw(t, force, hasPointer ? { x: mx, y: my } : null);
-    // Без WebGL2: один статичный кадр анфас на Canvas2D, без следа.
+    
     function drawFallback() {
       const t0 = performance.now();
       sctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -1169,7 +1169,7 @@
         ly = -0.25;
       }
       const ln = 1 / Math.hypot(lx, ly, lz);
-      // Поле следа: штамп только рядом с портретом (рамка плюс 10 % экрана), как у 6g.
+      
       let trailOn = false;
       if (!still && scatter === 0) {
         const near = {
@@ -1232,7 +1232,7 @@
         last = 0;
         return;
       }
-      // Первый экран закреплён на время перехода и потом лежит под «Обо мне»: под закрытой секцией не рисуем.
+      
       if (window.PROTO.covered && window.PROTO.covered(hero)) {
         last = 0;
         window.PROTO.sleep(kick);
@@ -1240,7 +1240,7 @@
       }
       const dt = last ? Math.min(64, now - last) : 16.667;
       last = now;
-      // Затухание к целевой позе, λ = 3/с, как камера 6g. Не зависит от частоты кадров.
+      
       const k = 1 - Math.exp((-VOL.lambda * dt) / 1000);
       yaw += (tYaw - yaw) * k;
       pitch += (tPitch - pitch) * k;
@@ -1384,7 +1384,7 @@
     };
   }
 
-  /* ================= первый экран ================= */
+  
   function initHero() {
     const hero = document.querySelector(".hero");
     const box = document.querySelector(".portrait-box");
@@ -1395,19 +1395,19 @@
       box,
     );
     window.__hero = portrait;
-    // Сборка портрета (07, 3.a): полная один раз за сессию, дальше короткая. Портрет ждёт под сплэшем
-    // и начинает собираться, когда кромка сплэша пошла вверх (2f: лоадер в слоте портрета заменён сплэшем).
+    
+    
     const kind = root.dataset.intro === "short" ? "short" : "full";
     portrait.holdIntro(kind);
     window.PROTO.splash.exiting.then(() => portrait.playIntro(kind));
 
-    // Уход со сцены: по scrollY, а не по рамке hero. Во время перехода hero стоит на месте (закреплённый кадр),
-    // а портрет рассыпается, пока поднимается кромка.
+    
+    
     onScroll.add(() => {
       portrait.setScatter(clamp01(scrollY / (innerHeight * 0.45)));
     });
 
-    // Часы Алматы: настоящее время, обновление раз в секунду.
+    
     const clock = document.querySelector(".clock");
     if (clock) {
       const tf = new Intl.DateTimeFormat(LANG, {
@@ -1425,14 +1425,14 @@
     }
   }
 
-  /* ================= навигация ================= */
+  
   function initNav() {
     const header = document.querySelector(".site-header");
-    // Фон шапки по скроллу: первый экран закреплён на время перехода (blocks.js), поэтому IntersectionObserver тут врёт.
-    // С закреплением hero уходит, когда кромка дошла до верха (40 % экрана), без него — когда низ hero под шапкой.
+    
+    
     const hero = document.querySelector(".hero");
     const solid = () => {
-      // tears-on ставит blocks.js, только если переходы реально включены (не forced colors, не сбой раскладки).
+      
       const pinned =
         !matchMedia("(pointer: coarse)").matches &&
         root.classList.contains("tears-on");
@@ -1463,11 +1463,11 @@
       "contacts",
     ].forEach((id) => io.observe(document.getElementById(id)));
 
-    // Мобильное меню на <dialog> (08, раздел 4).
+    
     const btn = document.querySelector("button.menu-btn"),
       sheet = document.getElementById("menu-sheet");
-    // Меню (2g): на весь экран. Открывается рваной кромкой снизу вверх за 450 мс, закрывается назад за 300 мс.
-    // Фокус и Esc — нативные у <dialog>; Esc тоже закрывает с анимацией.
+    
+    
     const edge = sheet.querySelector(".sheet-edge");
     let anim = null,
       closing = null;
@@ -1497,8 +1497,8 @@
         sheet.close();
         return Promise.resolve();
       }
-      // Повторный клик во время закрытия ждёт ту же анимацию.
-      // Закрыли иначе (второй Esc) — alive() даёт false, цепочка останавливается и не закроет меню, открытое заново.
+      
+      
       const gen = openGen;
       return (
         closing ||
@@ -1537,7 +1537,7 @@
       const a = e.target.closest('a[href^="#"]');
       if (!a) return;
       e.preventDefault();
-      if (closing) return; // второй тап во время закрытия не делает второй переход
+      if (closing) return; 
       const target = document.querySelector(a.getAttribute("href"));
       close().then(() => {
         const h = target.querySelector("h1, h2") || target;
@@ -1553,7 +1553,7 @@
         : btn.removeAttribute("data-hidden");
     }).observe(document.querySelector(".site-footer"));
 
-    // Скопировать почту.
+    
     const toast = document.querySelector(".toast");
     let tt;
     const say = (m) => {
@@ -1569,12 +1569,12 @@
     copyBtn.addEventListener("click", async () => {
       const email = document.getElementById("email");
       try {
-        // Адрес берём из ссылки, а не из текста: во время перебора букв текст ещё не настоящий.
+        
         await navigator.clipboard.writeText(
           email.getAttribute("href").replace(/^mailto:/, ""),
         );
         say(T.copied);
-        // Кнопка сама подтверждает 1,5 с, тост дублирует для скринридера.
+        
         copyBtn.textContent = T.copiedBtn;
         copyBtn.dataset.done = "";
         clearTimeout(ct);
@@ -1593,10 +1593,10 @@
     });
   }
 
-  /* ================= смена языка: рваный лист (07, 3.f; 2f) ================= */
-  // Тёмный лист с рваной кромкой поднимается снизу (520 мс, кривая (1 − e^(−k·n)) / (1 − e^(−n))), потом переход.
-  // На новой странице его продолжает короткий сплэш, он и уходит кромкой вверх — одна анимация без белого провала (п. 15 отзыва на 2e).
-  // Шум ячеек считается один раз на размер экрана: в 2e он считался на каждом кадре, и кадр стоил больше 16 мс.
+  
+  
+  
+  
   function initCurtain() {
     const cv = document.querySelector(".curtain"),
       ctx = cv.getContext("2d");
@@ -1660,7 +1660,7 @@
         };
         requestAnimationFrame(f);
       });
-    // Назад из кэша страниц: шторка ещё закрыта, busy = true. Открываем страницу заново.
+    
     addEventListener("pageshow", (e) => {
       if (e.persisted) {
         cv.hidden = true;
@@ -1669,7 +1669,7 @@
     });
     for (const a of document.querySelectorAll("a[data-switch]")) {
       a.addEventListener("click", (e) => {
-        if (reduced()) return; // без анимации — обычный переход
+        if (reduced()) return; 
         e.preventDefault();
         if (busy) return;
         busy = true;
@@ -1679,7 +1679,7 @@
           try {
             sessionStorage.setItem("lang-switch", a.dataset.switch);
           } catch (err) {
-            /* без sessionStorage просто короткий сплэш не включится */
+            
           }
           location.href = `${a.getAttribute("href")}${location.hash}`;
         });
@@ -1687,10 +1687,10 @@
     }
   }
 
-  /* ================= снег (2g, п. 14 отзыва на 2f) ================= */
-  // Свой ASCII-снег. Глифы · . + * по глубине d = rand^1.6: дальние мельче, тусклее и медленнее, 3 % ближних красные.
-  // Ветер — сумма двух медленных синусов, скролл даёт параллакс. На тёмной секции глиф светлый, на светлой — тёмный.
-  // Выключен по умолчанию, выбор хранится в localStorage (ключ snow). Под reduced motion — один статичный кадр.
+  
+  
+  
+  
   function initSnow() {
     const btns = [...document.querySelectorAll("[data-snow]")];
     if (!btns.length || matchMedia("(forced-colors: active)").matches) return;
@@ -1729,7 +1729,7 @@
       try {
         localStorage.setItem("snow", v ? "on" : "off");
       } catch (err) {
-        /* без localStorage выбор живёт до перезагрузки */
+        
       }
     };
     const spawn = (f, top) => {
@@ -1749,7 +1749,7 @@
       });
     };
     function layout() {
-      // Ширина без полосы прокрутки: холст fixed на 100 % её не включает.
+      
       dpr = Math.min(devicePixelRatio || 1, 2);
       W = root.clientWidth;
       H = root.clientHeight;
@@ -1773,9 +1773,9 @@
       while (flakes.length < n) flakes.push(spawn({}, false));
       flakes.length = n;
     }
-    // Тема под снежинкой: секции в окне, сверху вниз; накрывающая (позже в DOM) важнее.
-    // Список секций и их тем один на страницу. Прямоугольники перечитываем только пока страница двигается:
-    // скролл и ещё 30 кадров после него, пока доезжает кромка перехода.
+    
+    
+    
     const SECS = [
       ...document.querySelectorAll("main > section, .site-footer"),
     ].map((el) => [el, el.closest("[data-theme]")?.dataset.theme || "dark"]);
@@ -1882,9 +1882,9 @@
       }, 150);
     });
     document.addEventListener("visibilitychange", kick);
-    // Под сплэшем снег ждёт: начинает, когда сплэш ушёл.
+    
     window.PROTO.splash.done.then(kick);
-    // Атлас глифов пересобираем, когда загрузился IBM Plex Mono: до этого он нарисован запасным шрифтом.
+    
     fontsReady().then(() => {
       if (W) {
         layout();
@@ -1895,10 +1895,10 @@
     if (read()) set(true);
   }
 
-  /* ================= рваная кромка на весь экран (сплэш, меню) ================= */
-  // Сетка 12 × 18 px, порог ячейки = кромка + шум (амплитуда amp). Кромка идёт снизу вверх.
-  // show = false: элемент виден выше кромки и уходит вверх (сплэш). show = true: виден ниже кромки и растёт снизу (меню).
-  // reverse — та же анимация назад. Над краем видимой части — бахрома из глифов на canvas edge, 30 % красных.
+  
+  
+  
+  
   const wipeNoise = { key: "", nz: null };
   function tearWipe(
     el,
@@ -1930,7 +1930,7 @@
       }
       const nz = wipeNoise.nz,
         ectx = edge && edge.getContext("2d");
-      // Буфер холста бахромы переразмечаем, только если окно изменилось.
+      
       if (ectx) {
         if (
           edge.width !== Math.round(W * dpr) ||
@@ -1954,7 +1954,7 @@
         let d = "",
           full = -1;
         if (ectx) ectx.clearRect(0, 0, W, H);
-        // Строки целиком по видимую сторону кромки сливаем в один прямоугольник; клетки считаем только в полосе кромки.
+        
         const flushFull = (y) => {
           if (full >= 0) {
             d += `M0 ${full * CH}H${W}V${y * CH}H0Z`;
@@ -2003,10 +2003,10 @@
     });
   }
 
-  /* ================= сплэш (2f, п. 16 отзыва на 2e) ================= */
-  // Счётчик 000 → 100 и полоса идут по реальным вехам загрузки:
-  // шрифты, первый кадр портрета, блоки, прогрев сцен и шейдеров. Полный показ не короче 1,6 с, короткий — 0,6 с.
-  // Уход: рваная кромка вверх по сетке 12 × 18, как у переходов, 900 мс. Под reduced motion и без JS сплэша нет.
+  
+  
+  
+  
   function initSplash() {
     const el = document.querySelector(".splash");
     let resolveDone, resolveExit;
@@ -2030,7 +2030,7 @@
     const [on, front, off] = bar.querySelectorAll("span");
     const edge = el.querySelector(".splash-edge");
     createFieldLayer(el.querySelector(".splash-field"), { strength: 0.5 });
-    // Колесо и клавиши прокрутки не двигают страницу под сплэшем.
+    
     const stop = (e) => {
       if (root.dataset.splash) e.preventDefault();
     };
@@ -2052,7 +2052,7 @@
     addEventListener("wheel", stop, { passive: false, capture: true });
     addEventListener("touchmove", stop, { passive: false, capture: true });
     addEventListener("keydown", key, { capture: true });
-    // Фокус не уходит за сплэш: страница под ним inert, пока не пошла кромка.
+    
     const under = [...document.body.children].filter(
       (n) => n !== el && !n.matches("script"),
     );
@@ -2085,7 +2085,7 @@
       try {
         sessionStorage.setItem("splash-seen", "1");
       } catch (err) {
-        /* без sessionStorage каждый раз полный */
+        
       }
       resolveExit();
       resolveDone();
@@ -2109,7 +2109,7 @@
     };
     const loop = (now) => {
       if (finished) return;
-      // Сторож boot-скрипта снял сплэш раньше — просто заканчиваем.
+      
       if (!root.dataset.splash) {
         finish();
         return;
@@ -2133,7 +2133,7 @@
     return api;
   }
 
-  // Значимый шум для кромки: value noise, 5 октав (как у unbelievablycrap: масштаб 12,2, лакунарность 2,03).
+  
   function vnoise(x, y) {
     const xi = Math.floor(x),
       yi = Math.floor(y),
@@ -2161,7 +2161,7 @@
     return s / norm;
   }
 
-  // Общее для blocks.js: портрет и шапка живут здесь, блоки — там.
+  
   window.PROTO = {
     LANG,
     T,
@@ -2195,9 +2195,9 @@
     jump: null,
   };
 
-  // The React component provides only the hero DOM. Keep this renderer scoped
-  // to that scene: navigation, splash, curtain and snow belong to the legacy
-  // page and must not attach global UI to the Next.js application.
+  
+  
+  
   window.PROTO.splash = { exiting: Promise.resolve(), mark() {} };
   fontsReady().then(() => {
     initHero();
