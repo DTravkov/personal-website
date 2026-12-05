@@ -39,6 +39,7 @@ export function ContactsSection() {
   return (
     <section
       id="contacts"
+      data-tear=""
       className={styles.contacts}
       data-theme="dark"
       aria-labelledby="contacts-title"

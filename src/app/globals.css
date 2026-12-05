@@ -224,6 +224,15 @@ a {
   border-radius: var(--radius-2);
 }
 
+/* Sections that arrive over the previous one; the controller sets
+   html[data-tears] only while the transition runs. */
+html[data-tears] [data-tear] {
+  position: relative;
+  z-index: 1;
+  min-height: 100svh;
+  clip-path: inset(0 0 100% 0);
+}
+
 main:focus,
 [tabindex="-1"]:focus {
   outline: none;

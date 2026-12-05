@@ -16,6 +16,7 @@ export function ProjectsSection() {
   return (
     <section
       id="projects"
+      data-tear=""
       className={styles.projects}
       data-theme="dark"
       aria-labelledby="projects-title"

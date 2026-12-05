@@ -4,6 +4,7 @@ import { CoursesSection } from "@/features/courses/CoursesSection";
 import { EducationSection } from "@/features/education/EducationSection";
 import { SiteFooter } from "@/features/footer/SiteFooter";
 import { LifeSection } from "@/features/life/LifeSection";
+import { SectionTransitions } from "@/features/transitions/SectionTransitions";
 import { SiteHeader } from "@/features/navigation/SiteHeader";
 import { ProjectsSection } from "@/features/projects/ProjectsSection";
 
@@ -20,6 +21,7 @@ export default function Home() {
         <ContactsSection />
       </main>
       <SiteFooter variant="home" />
+      <SectionTransitions />
     </>
   );
 }

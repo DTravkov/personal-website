@@ -60,6 +60,7 @@ export function LifeSection() {
   return (
     <section
       id="life"
+      data-tear=""
       className={styles.life}
       data-theme="light"
       aria-labelledby="life-title"

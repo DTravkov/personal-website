@@ -167,6 +167,7 @@ export function AboutSection() {
       <section
         className={styles.aboutBlock}
         data-theme="light"
+        data-tear=""
         aria-labelledby="about-title"
       >
         <div className={`wrap ${styles.aboutHead}`}>

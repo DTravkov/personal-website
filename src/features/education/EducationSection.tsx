@@ -62,6 +62,7 @@ export function EducationSection() {
   return (
     <section
       id="education"
+      data-tear=""
       className={styles.education}
       data-theme="dark"
       aria-labelledby="education-title"

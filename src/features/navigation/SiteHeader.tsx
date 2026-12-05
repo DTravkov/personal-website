@@ -11,6 +11,11 @@ import { localeBadge } from "@/shared/i18n/locale";
 import { getDictionary } from "@/shared/i18n/dictionaries";
 import { locales, type Locale } from "@/shared/i18n/types";
 import { useLocale } from "@/features/locale/LocaleProvider";
+import {
+  TRANSITION_FRAME_EVENT,
+  getTransitionEdge,
+  transitionsActive,
+} from "@/features/transitions/tearController";
 import styles from "./site-header.module.css";
 
 type SectionId =
@@ -59,7 +64,15 @@ export function SiteHeader() {
     const updateOnScroll = () => {
       const headerHeight = headerRef.current?.offsetHeight ?? 56;
       const hero = document.getElementById("about");
-      const edge = hero ? hero.offsetHeight - 64 : 200;
+      // While transitions pin the first screen, the header turns solid once the
+      // edge has travelled 40% of the viewport.
+      const pinned =
+        transitionsActive() && !window.matchMedia("(pointer: coarse)").matches;
+      const edge = pinned
+        ? window.innerHeight * 0.4
+        : hero
+          ? hero.offsetHeight - 64
+          : 200;
       setSolid(window.scrollY > edge);
 
       const probeY = headerHeight / 2;
@@ -69,9 +82,11 @@ export function SiteHeader() {
       let nextTheme: "dark" | "light" = "dark";
       themedElements.forEach((element) => {
         const rect = element.getBoundingClientRect();
-        if (rect.top <= probeY && rect.bottom > probeY) {
-          nextTheme = element.dataset.theme === "light" ? "light" : "dark";
-        }
+        if (rect.top > probeY || rect.bottom <= probeY) return;
+        // A section still below the ragged edge is not under the header yet.
+        const edge = getTransitionEdge(element);
+        if (edge !== null && 1 - probeY / window.innerHeight >= edge) return;
+        nextTheme = element.dataset.theme === "light" ? "light" : "dark";
       });
       setHeaderTheme(nextTheme);
 
@@ -100,11 +115,13 @@ export function SiteHeader() {
     updateOnScroll();
     window.addEventListener("scroll", onScrollOrResize, { passive: true });
     window.addEventListener("resize", onScrollOrResize, { passive: true });
+    window.addEventListener(TRANSITION_FRAME_EVENT, onScrollOrResize);
 
     return () => {
       if (raf) window.cancelAnimationFrame(raf);
       window.removeEventListener("scroll", onScrollOrResize);
       window.removeEventListener("resize", onScrollOrResize);
+      window.removeEventListener(TRANSITION_FRAME_EVENT, onScrollOrResize);
     };
   }, []);
 
