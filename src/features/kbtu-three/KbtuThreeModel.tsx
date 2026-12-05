@@ -1005,18 +1005,6 @@ export function KbtuThreeModel({
       <canvas ref={fieldRef} className={styles.field} aria-hidden="true" />
       <canvas ref={floorRef} className={styles.floor} aria-hidden="true" />
       <div ref={hostRef} className={styles.canvasHost} aria-hidden="true" />
-      <header className={styles.header}>
-        <p className={styles.eyebrow}>ASCII STUDY / 01</p>
-        {standalone ? (
-          <h1 id="kbtu-title">Kazakh-British Technical University</h1>
-        ) : (
-          <h2 id="kbtu-title">Kazakh-British Technical University</h2>
-        )}
-      </header>
-      <p className={styles.caption}>THREE.JS · DEPTH-MAPPED GLYPH MODEL</p>
-      <p className={styles.hint}>
-        Move the pointer to rotate · Reduced motion supported
-      </p>
       {status && (
         <p
           className={styles.status}

@@ -25,7 +25,9 @@ export function AboutSection() {
   const { dictionary, locale } = useLocale();
   const [clockText, setClockText] = useState("--:--:--");
   const [litWordCount, setLitWordCount] = useState<number | null>(null);
+  // FIX ME
   const [runningWordIndex, setRunningWordIndex] = useState<number>(0);
+  //
   const statementRef = useRef<HTMLParagraphElement>(null);
   const sceneRefs = useRef<Array<HTMLCanvasElement | null>>([]);
 
@@ -135,14 +137,10 @@ export function AboutSection() {
     };
   }, []);
 
-
   return (
     <>
       <section id="about" data-theme="dark" aria-labelledby="name">
-        <PortraitThreeModel
-          standalone={false}
-          portraitLabel={"a"}
-        >
+        <PortraitThreeModel standalone={false} portraitLabel={"a"}>
           <div className={`${styles.hud} ${styles.hudTl}`}>
             <h1 id="name">{dictionary.about.hero.name}</h1>
             <p>{dictionary.about.hero.role}</p>

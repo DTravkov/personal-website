@@ -1,4 +1,3 @@
-
 window.FONT_PAIRS = [
   {
     label: "Пара 1 · IBM Plex Mono + Onest (рекомендована)",

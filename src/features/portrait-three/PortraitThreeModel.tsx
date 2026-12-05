@@ -1322,11 +1322,7 @@ export function PortraitThreeModel({
       className={children ? `${styles.hero} ${styles.heroHud}` : styles.hero}
       data-theme="dark"
     >
-      <canvas
-        ref={fieldRef}
-        className={styles.heroCanvas}
-        aria-hidden="true"
-      />
+      <canvas ref={fieldRef} className={styles.heroCanvas} aria-hidden="true" />
       <div ref={glHostRef} className={styles.heroGl} aria-hidden="true" />
       {children}
       <figure className={styles.portrait}>

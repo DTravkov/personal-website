@@ -3,7 +3,6 @@
 
 */
 
-
 @font-face {
   font-family: "Onest";
   src: url("Onest-Variable-400-600.woff2") format("woff2");
@@ -61,8 +60,6 @@
   line-gap-override: 0%;
 }
 
-
-
 @font-face {
   font-family: "Golos Text";
   src: url("GolosText-Variable-400-600.woff2") format("woff2");
@@ -79,8 +76,6 @@
   font-style: normal;
   font-display: swap;
 }
-
-
 
 @font-face {
   font-family: "Literata";

@@ -5,7 +5,7 @@ const nextConfig: NextConfig = {
 };
 
 module.exports = {
-  allowedDevOrigins: ['appraisable-brandy-favouredly.ngrok-free.dev'],
-}
+  allowedDevOrigins: ["appraisable-brandy-favouredly.ngrok-free.dev"],
+};
 
 export default nextConfig;
