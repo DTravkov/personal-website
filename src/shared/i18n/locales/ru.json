@@ -18,7 +18,7 @@
   },
   "nav": {
     "skipToContent": "Перейти к содержанию",
-    "brand": "Travkov Demid",
+    "brand": "Demid Travkov",
     "backToTop": ", наверх",
     "sectionsLabel": "Разделы страницы",
     "menuButton": "Меню",
@@ -133,6 +133,44 @@
       {
         "title": "Computer Architecture",
         "description": "Как процессор выполняет код: память, кэш, машинные инструкции"
+      }
+    ]
+  },
+  "life": {
+    "heading": "Вне учёбы",
+    "summary": "Занимаюсь калистеникой. Люблю выбираться на природу и много времени провожу с друзьями. Спокойными вечерами пишу пет-проекты, читаю, пробую новые технологии или играю в видеоигры. Играю на гитаре, дальше хочу освоить пианино.",
+    "tiles": [
+      {
+        "scene": "calisthenics",
+        "label": "калистеника"
+      },
+      {
+        "scene": "nature",
+        "label": "природа"
+      },
+      {
+        "scene": "friends",
+        "label": "друзья"
+      },
+      {
+        "scene": "pet",
+        "label": "пет-проекты"
+      },
+      {
+        "scene": "books",
+        "label": "книги"
+      },
+      {
+        "scene": "orbits",
+        "label": "новые технологии"
+      },
+      {
+        "scene": "gamepad",
+        "label": "видеоигры"
+      },
+      {
+        "scene": "guitar",
+        "label": "гитара"
       }
     ]
   }

@@ -18,7 +18,7 @@
   },
   "nav": {
     "skipToContent": "Skip to content",
-    "brand": "Travkov Demid",
+    "brand": "Demid Travkov",
     "backToTop": ", back to top",
     "sectionsLabel": "Page sections",
     "menuButton": "Menu",
@@ -133,6 +133,44 @@
       {
         "title": "Computer Architecture",
         "description": "How a CPU runs code: memory, caches, machine instructions"
+      }
+    ]
+  },
+  "life": {
+    "heading": "Outside class",
+    "summary": "I do calisthenics, spend time outdoors and with friends. On quiet evenings I work on side projects, read, try new tech or play video games. I play guitar and want to learn piano next.",
+    "tiles": [
+      {
+        "scene": "calisthenics",
+        "label": "calisthenics"
+      },
+      {
+        "scene": "nature",
+        "label": "nature"
+      },
+      {
+        "scene": "friends",
+        "label": "friends"
+      },
+      {
+        "scene": "pet",
+        "label": "side projects"
+      },
+      {
+        "scene": "books",
+        "label": "books"
+      },
+      {
+        "scene": "orbits",
+        "label": "new tech"
+      },
+      {
+        "scene": "gamepad",
+        "label": "video games"
+      },
+      {
+        "scene": "guitar",
+        "label": "guitar"
       }
     ]
   }

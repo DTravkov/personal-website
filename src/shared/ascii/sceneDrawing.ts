@@ -125,11 +125,20 @@ export function strokeRing(
   ry: number,
   v: number | string,
   lw: number,
+  rotation = 0,
 ) {
   c.strokeStyle = gray(v);
   c.lineWidth = lw;
   c.beginPath();
-  c.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), 0, 0, Math.PI * 2);
+  c.ellipse(
+    x,
+    y,
+    Math.max(0.1, rx),
+    Math.max(0.1, ry),
+    rotation,
+    0,
+    Math.PI * 2,
+  );
   c.stroke();
 }
 

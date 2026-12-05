@@ -8,6 +8,12 @@ export type AboutStepCopy = {
   description: string;
 };
 
+export type LifeTileCopy = {
+  /** Identifier of the ASCII scene drawn in the tile. */
+  scene: string;
+  label: string;
+};
+
 export type DictionaryFact = {
   term: string;
   description: string;
@@ -97,5 +103,10 @@ export type Dictionary = {
     yes: string;
     no: string;
     items: CourseCopy[];
+  };
+  life: {
+    heading: string;
+    summary: string;
+    tiles: LifeTileCopy[];
   };
 };

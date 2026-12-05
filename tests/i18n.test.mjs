@@ -91,3 +91,26 @@ test("every locale describes degree, programme and year of the university", asyn
     assert.ok(education.school.name.length > 0, locale);
   }
 });
+
+test("every locale shows the same life scenes in the same order", async () => {
+  const expectedScenes = [
+    "calisthenics",
+    "nature",
+    "friends",
+    "pet",
+    "books",
+    "orbits",
+    "gamepad",
+    "guitar",
+  ];
+
+  for (const locale of ["en", "ru", "kk"]) {
+    const { life } = await loadDictionary(locale);
+
+    assert.deepEqual(
+      life.tiles.map((tile) => tile.scene),
+      expectedScenes,
+      locale,
+    );
+  }
+});
