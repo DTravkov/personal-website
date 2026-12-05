@@ -1,5 +1,6 @@
 "use client";
 
+import { contactEmail } from "@/features/contacts/contactDetails";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocale } from "@/features/locale/LocaleProvider";
 import { loadAsciiFont } from "@/shared/ascii/mountAsciiScene";
@@ -154,7 +155,7 @@ export function AboutSection() {
           </div>
 
           <div className={`${styles.hud} ${styles.hudBr}`}>
-            <a className={styles.hudLink} href="mailto:demid@example.com">
+            <a className={styles.hudLink} href={`mailto:${contactEmail}`}>
               {dictionary.about.hero.emailCta} <span aria-hidden="true">→</span>
             </a>
             <span className={styles.scrollHint} aria-hidden="true">

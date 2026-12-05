@@ -6,6 +6,7 @@ import { SiteFooter } from "@/features/footer/SiteFooter";
 import { LifeSection } from "@/features/life/LifeSection";
 import { SectionTransitions } from "@/features/transitions/SectionTransitions";
 import { SiteHeader } from "@/features/navigation/SiteHeader";
+import { PlansSection } from "@/features/plans/PlansSection";
 import { ProjectsSection } from "@/features/projects/ProjectsSection";
 
 export default function Home() {
@@ -18,6 +19,7 @@ export default function Home() {
         <CoursesSection />
         <LifeSection />
         <ProjectsSection />
+        <PlansSection />
         <ContactsSection />
       </main>
       <SiteFooter variant="home" />

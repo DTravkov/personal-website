@@ -18,14 +18,24 @@ npm run dev
 
 The development server is available at <http://localhost:3000>.
 
-| Command          | Purpose                                            |
-| ---------------- | -------------------------------------------------- |
-| `npm run dev`    | Start the local development server                 |
-| `npm run check`  | Run type, lint, formatting, and test checks        |
-| `npm test`       | Run focused tests with Node's built-in test runner |
-| `npm run build`  | Create the static production export in `out/`      |
-| `npm run verify` | Run all checks and create the production export    |
-| `npm run format` | Format project files with Prettier                 |
+| Command            | Purpose                                            |
+| ------------------ | -------------------------------------------------- |
+| `npm run dev`      | Start the local development server                 |
+| `npm run check`    | Run type, lint, formatting, and test checks        |
+| `npm test`         | Run focused tests with Node's built-in test runner |
+| `npm run build`    | Create the static production export in `out/`      |
+| `npm run test:e2e` | Run browser tests against the built `out/` folder  |
+| `npm run verify`   | Run all checks, build, and run the browser tests   |
+| `npm run format`   | Format project files with Prettier                 |
+
+## Browser tests
+
+`tests/e2e/` holds Playwright specs: navigation, language switching, responsive
+layouts, links, form-like controls, accessibility (axe), error handling and
+deployed-site checks. Run `npm run build` first, then `npm run test:e2e`.
+Specs tagged `@cross` also run in Firefox and WebKit. Set `BASE_URL` to run
+the suite against a deployed address instead of the local build, for example
+`BASE_URL=https://example.org npm run test:e2e`.
 
 ## Architecture
 

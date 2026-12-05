@@ -47,11 +47,27 @@ export function LocaleProvider({
 
   useEffect(() => {
     document.documentElement.lang = locale;
-    document.title = title;
 
-    document
-      .querySelector('meta[name="description"]')
-      ?.setAttribute("content", description);
+    const apply = () => {
+      if (document.title !== title) document.title = title;
+      document.querySelectorAll('meta[name="description"]').forEach((meta) => {
+        if (meta.getAttribute("content") !== description) {
+          meta.setAttribute("content", description);
+        }
+      });
+    };
+    apply();
+
+    // The framework renders the English metadata during hydration and can
+    // replace it after this effect ran; keep the translated values in place.
+    const observer = new MutationObserver(apply);
+    observer.observe(document.head, {
+      attributes: true,
+      characterData: true,
+      childList: true,
+      subtree: true,
+    });
+    return () => observer.disconnect();
   }, [description, locale, title]);
 
   const setLocale = useCallback((nextLocale: Locale) => {

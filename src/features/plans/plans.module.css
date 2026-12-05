@@ -1,0 +1,137 @@
+.plans {
+  padding-block: calc(var(--header-h) + var(--space-section))
+    calc(var(--space-section) + 20svh);
+  scroll-margin-top: var(--header-h);
+  background: var(--color-bg);
+  color: var(--color-text-primary);
+}
+
+.copy {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-32);
+  text-align: center;
+}
+
+.title {
+  font: 500 clamp(1.25rem, 1.1rem + 0.6vw, 1.75rem) / 1.2
+    var(--font-family-text);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+
+.statement {
+  max-width: 21em;
+  font: 500 clamp(1.625rem, 1.1rem + 2.4vw, 3.25rem) / 1.15
+    var(--font-family-text);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.detail {
+  max-width: 46ch;
+  font: var(--font-lead);
+  color: var(--color-text-secondary);
+  text-wrap: pretty;
+}
+
+.goals {
+  display: grid;
+  gap: var(--space-gutter);
+  margin-top: var(--space-block);
+}
+
+@media (min-width: 48em) {
+  .goals {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.goal {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: var(--space-16);
+  padding: var(--space-32) var(--space-24);
+  border: 1px solid var(--color-line);
+  background: var(--color-bg-raised);
+  text-align: center;
+  transition:
+    border-color 200ms var(--ease-out),
+    background-color 200ms var(--ease-out);
+}
+
+.goal:hover {
+  border-color: var(--color-accent);
+  background: var(--color-bg);
+}
+
+.goalLabel {
+  font: var(--font-label);
+  color: var(--color-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.goalName {
+  font: 500 clamp(1.75rem, 1.2rem + 2vw, 3rem) / 1 var(--font-family-mono);
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.bracket {
+  color: var(--color-accent);
+}
+
+.band {
+  margin-top: var(--space-block);
+}
+
+.bandLabel {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--space-12);
+  font: var(--font-label);
+  color: var(--color-text-tertiary);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.live {
+  color: var(--color-accent);
+}
+
+.dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: var(--space-8);
+  border-radius: 50%;
+  background: var(--color-accent);
+  vertical-align: 0.1em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dot {
+    animation: blink 2s steps(2, jump-none) infinite;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+.graph {
+  display: block;
+  width: 100%;
+  height: clamp(12rem, 8rem + 14vw, 24rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goal {
+    transition: none;
+  }
+}

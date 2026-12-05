@@ -381,5 +381,14 @@
       "before": "Send questions about your data to",
       "after": "."
     }
+  },
+  "plans": {
+    "heading": "Plans",
+    "statement": "After my bachelor’s I want to join a large Kazakhstani company such as Kaspi, Freedom or Kolesa and build high-load backend services.",
+    "detail": "Alongside that I’ll study low-level languages, so I can make web services faster and see where they lose time.",
+    "goalLabel": "goal",
+    "bandLabel": "load",
+    "live": "live",
+    "targets": ["Kaspi", "Freedom", "Kolesa"]
   }
 }

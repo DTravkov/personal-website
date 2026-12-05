@@ -114,6 +114,16 @@ test("every locale shows the same life scenes in the same order", async () => {
   }
 });
 
+test("every locale has plans copy and the same three goals", async () => {
+  for (const locale of ["en", "ru", "kk"]) {
+    const { plans } = await loadDictionary(locale);
+
+    assert.ok(plans.heading && plans.statement && plans.detail, locale);
+    assert.ok(plans.goalLabel && plans.bandLabel && plans.live, locale);
+    assert.deepEqual(plans.targets, ["Kaspi", "Freedom", "Kolesa"], locale);
+  }
+});
+
 test("every locale lists the same projects and skill folders", async () => {
   for (const locale of ["en", "ru", "kk"]) {
     const { projects, skills } = await loadDictionary(locale);

@@ -19,7 +19,7 @@ export function SiteFooter({ variant }: Readonly<SiteFooterProps>) {
         <span>{footer.copyright}</span>
         {variant === "home" ? (
           <>
-            <Link href="/privacy">{footer.privacy}</Link>
+            <a href="/privacy/">{footer.privacy}</a>
             <a href="#main">{footer.top}</a>
           </>
         ) : (

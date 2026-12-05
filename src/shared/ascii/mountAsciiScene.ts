@@ -44,6 +44,8 @@ export type AsciiSceneOptions<TState> = {
   fontSize: number | ((width: number, height: number) => number);
   initialState: TState;
   fps?: number;
+  /** Colours of the five tiers (faintest to strongest, then red). Defaults to a dark-background palette. */
+  tiers?: readonly string[];
 };
 
 export type AsciiSceneHandle<TState> = {
@@ -59,7 +61,13 @@ export function mountAsciiScene<TState>(
   canvas: HTMLCanvasElement,
   options: AsciiSceneOptions<TState>,
 ): AsciiSceneHandle<TState> {
-  const { draw, fontFamily, fontSize: fontSizeOption, fps = 20 } = options;
+  const {
+    draw,
+    fontFamily,
+    fontSize: fontSizeOption,
+    fps = 20,
+    tiers = SCENE_TIERS,
+  } = options;
   const noop: AsciiSceneHandle<TState> = {
     state: options.initialState,
     redraw: () => {},
@@ -235,8 +243,8 @@ export function mountAsciiScene<TState>(
     ctx.font = `500 ${fontSize}px "${fontFamily}", monospace`;
     ctx.textBaseline = "top";
 
-    for (let tier = 0; tier < SCENE_TIERS.length; tier += 1) {
-      ctx.fillStyle = SCENE_TIERS[tier];
+    for (let tier = 0; tier < tiers.length; tier += 1) {
+      ctx.fillStyle = tiers[tier];
       if (tier === 4 && !still) {
         ctx.shadowColor = "rgba(232,78,83,0.85)";
         ctx.shadowBlur = 8;

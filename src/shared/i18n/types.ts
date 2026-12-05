@@ -161,6 +161,16 @@ export type Dictionary = {
     counts: string;
     categories: SkillCategoryCopy[];
   };
+  plans: {
+    heading: string;
+    statement: string;
+    detail: string;
+    goalLabel: string;
+    bandLabel: string;
+    live: string;
+    /** Company names, shown as goal cards. */
+    targets: string[];
+  };
   contacts: {
     heading: string;
     tag: string;
