@@ -73,7 +73,7 @@ export function LifeSection() {
         <ol className={styles.groups}>
           {life.groups.map((group, groupIndex) => (
             <li
-              key={group.label}
+              key={groupIndex}
               className={styles.group}
               aria-labelledby={`life-group-${groupIndex}`}
             >

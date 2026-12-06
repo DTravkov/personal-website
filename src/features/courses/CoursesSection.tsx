@@ -135,7 +135,7 @@ export function CoursesSection() {
           <ol ref={listRef} className={styles.list}>
             {courses.items.map((item, index) => (
               <li
-                key={item.title}
+                key={index}
                 className={index === active ? styles.on : undefined}
                 onPointerEnter={() => pick(index)}
               >

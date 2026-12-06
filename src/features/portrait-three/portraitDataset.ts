@@ -1,4 +1,6 @@
-window.PORTRAIT = {
+import type { PortraitAsciiData } from "./portraitData";
+
+export const portraitDataset: PortraitAsciiData = {
   ramp: " .-,:;~^+=vcxruoepd#%08B$@",
   edgeGlyphs: " -/|\\",
   levelAlphabet: "0123456789abcdefghijklmnopq",

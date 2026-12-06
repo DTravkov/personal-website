@@ -1,4 +1,6 @@
-window.KBTU = {
+import type { KbtuAsciiData } from "./kbtuData";
+
+export const kbtuDataset: KbtuAsciiData = {
   ramp: " .-,:;~^+=vcxruoepd#%08B$@",
   levelAlphabet: "0123456789abcdefghijklmnopq",
   variants: {

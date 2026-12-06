@@ -27,9 +27,6 @@ export function AboutSection() {
   const { dictionary, locale } = useLocale();
   const [clockText, setClockText] = useState("--:--:--");
   const [litWordCount, setLitWordCount] = useState<number | null>(null);
-  // FIX ME
-  const [runningWordIndex, setRunningWordIndex] = useState<number>(0);
-  //
   const statementRef = useRef<HTMLParagraphElement>(null);
   const sceneRefs = useRef<Array<HTMLCanvasElement | null>>([]);
 
@@ -57,10 +54,12 @@ export function AboutSection() {
     [dictionary.about.statement],
   );
 
-  const wordCount = useMemo(
-    () => statementTokens.filter((token) => !/^\s+$/.test(token)).length,
-    [statementTokens],
-  );
+  // Position of each word among the words only, or -1 for whitespace.
+  const wordIndexes = useMemo(() => {
+    let next = 0;
+    return statementTokens.map((token) => (/^\s+$/.test(token) ? -1 : next++));
+  }, [statementTokens]);
+  const wordCount = wordIndexes.filter((index) => index >= 0).length;
 
   useEffect(() => {
     const element = statementRef.current;
@@ -185,7 +184,7 @@ export function AboutSection() {
               if (/^\s+$/.test(token)) {
                 return <span key={`ws-${index}`}>{token}</span>;
               }
-              const wordIdx = runningWordIndex;
+              const wordIdx = wordIndexes[index];
               const isLit = litWordCount === null || wordIdx < litWordCount;
               return (
                 <span

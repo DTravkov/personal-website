@@ -5,34 +5,20 @@ import { useEffect, useRef, useState } from "react";
 import { useLocale } from "@/features/locale/LocaleProvider";
 import { createAmbientField, hash2D, type FieldPointer } from "./kbtuField";
 import { createFloorScene } from "./kbtuFloor";
+import { createGlyphAtlas, type GlyphAtlas } from "@/shared/webgl/glyphAtlas";
+import {
+  loadKbtuData,
+  type KbtuAsciiData,
+  type KbtuVariantName,
+} from "./kbtuData";
+import {
+  GLYPH_FRAGMENT_SHADER,
+  HALO_FRAGMENT_SHADER,
+  VERTEX_SHADER,
+} from "./kbtuShaders";
 import styles from "./kbtu-three.module.css";
 
 type SceneStatus = "loading" | "ready" | "fallback" | "error";
-
-type KbtuVariantName = "K80" | "K120" | "K160";
-
-type KbtuVariant = {
-  cols: number;
-  rows: number;
-  cell_w: number;
-  cell_h: number;
-  levels: string[];
-  depth: string[];
-};
-
-type KbtuAsciiData = {
-  ramp: string;
-  levelAlphabet: string;
-  variants: Record<KbtuVariantName, KbtuVariant>;
-};
-
-type GlyphAtlas = {
-  texture: THREE.CanvasTexture;
-  slotW: number;
-  slotH: number;
-  width: number;
-  height: number;
-};
 
 type BuildingPoint = {
   x: number;
@@ -69,183 +55,6 @@ const MAX_PITCH_DEG = 5;
 const DEPTH_RATIO = 0.14;
 const FOCAL_MULTIPLIER = 2.4;
 
-const GLSL_SHIM = `
-  float h21(vec2 p) {
-    return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
-  }
-  float vn(vec2 p) {
-    vec2 i = floor(p);
-    vec2 f = fract(p);
-    vec2 u = f * f * (3.0 - 2.0 * f);
-    return mix(
-      mix(h21(i), h21(i + vec2(1.0, 0.0)), u.x),
-      mix(h21(i + vec2(0.0, 1.0)), h21(i + vec2(1.0, 1.0)), u.x),
-      u.y
-    );
-  }
-  float shim(vec2 c, float t) {
-    return smoothstep(
-      0.32,
-      0.82,
-      0.65 * vn(c * 0.045 + t * vec2(0.11, 0.07)) +
-        0.35 * vn(c * 0.12 - t * vec2(0.06, 0.13))
-    );
-  }
-`;
-
-const VERTEX_SHADER = `
-  attribute vec2 aCell;
-  attribute vec3 aNormal;
-  attribute float aLevel;
-  attribute vec4 aRand;
-  attribute float aSide;
-
-  uniform vec2 uSlot;
-  uniform vec2 uModelSize;
-  uniform float uLevelCount;
-  uniform float uScatter;
-  uniform float uHalo;
-  uniform float uClock;
-  uniform vec3 uLight;
-
-  varying vec2 vGlyph;
-  varying float vAlpha;
-  varying float vShim;
-
-  ${GLSL_SHIM}
-
-  void main() {
-    vShim = shim(aCell, uClock);
-
-    vec3 pos = position;
-    float alpha = 1.0;
-    if (uScatter > 0.0) {
-      float qi = clamp(uScatter * 1.7 - aRand.y * 0.7, 0.0, 1.0);
-      qi = qi * qi * (3.0 - 2.0 * qi);
-      pos.x += (aRand.x - 0.5) * uModelSize.x * 1.1 * qi;
-      pos.y += ((aRand.z - 0.5) * uModelSize.y * 1.1 - qi * uModelSize.y * 0.15) * qi;
-      alpha = 1.0 - qi * 0.9;
-    }
-
-    vec3 n = normalize(mat3(modelMatrix) * aNormal);
-    float lam = max(0.0, dot(n, uLight));
-    float lvl = clamp(floor(aLevel * (0.5 + 0.7 * lam) + 0.5), 1.0, uLevelCount - 1.0);
-    float ci = min(5.0, floor(lvl * 6.0 / uLevelCount));
-    if (aSide > 0.5) {
-      ci = max(0.0, ci - 2.0);
-      lvl = max(lvl, uLevelCount * 0.6);
-    }
-    if (aRand.w < 0.012) {
-      ci = 6.0;
-    }
-
-    vec4 viewPosition = modelViewMatrix * vec4(pos, 1.0);
-    gl_Position = projectionMatrix * viewPosition;
-
-    float slotMax = max(uSlot.x, uSlot.y);
-    gl_PointSize = slotMax;
-
-    if (uHalo > 0.0) {
-      if (lvl < uLevelCount * 0.55 && ci < 5.5) {
-        gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
-        gl_PointSize = 0.0;
-      } else {
-        gl_PointSize = slotMax * uHalo;
-      }
-    }
-
-    vGlyph = vec2(lvl - 1.0, ci);
-    vAlpha = alpha;
-  }
-`;
-
-const GLYPH_FRAGMENT_SHADER = `
-  uniform sampler2D uAtlas;
-  uniform vec2 uSlot;
-  uniform vec2 uAtlasSize;
-
-  varying vec2 vGlyph;
-  varying float vAlpha;
-
-  void main() {
-    float slotMax = max(uSlot.x, uSlot.y);
-    vec2 local = gl_PointCoord * slotMax - (slotMax - uSlot) * 0.5;
-    if (local.x < 0.0 || local.y < 0.0 || local.x > uSlot.x || local.y > uSlot.y) {
-      discard;
-    }
-    vec2 uv = (vGlyph * uSlot + local) / uAtlasSize;
-    vec4 texel = texture2D(uAtlas, uv);
-    if (texel.a * vAlpha < 0.004) discard;
-    gl_FragColor = texel * vAlpha;
-  }
-`;
-
-const HALO_FRAGMENT_SHADER = `
-  uniform float uLevelCount;
-  uniform float uHaloK;
-  uniform vec3 uHaloSilver;
-  uniform vec3 uHaloRed;
-
-  varying vec2 vGlyph;
-  varying float vAlpha;
-  varying float vShim;
-
-  void main() {
-    vec2 d = gl_PointCoord * 2.0 - 1.0;
-    float r2 = dot(d, d);
-    if (r2 > 1.0) discard;
-    float a = 1.0 - r2;
-    a =
-      a *
-      a *
-      uHaloK *
-      vAlpha *
-      clamp((vGlyph.x + 1.0) / uLevelCount, 0.0, 1.0) *
-      (0.3 + 1.1 * vShim);
-    vec3 color = vGlyph.y > 5.5 ? uHaloRed : uHaloSilver;
-    gl_FragColor = vec4(color * a, a);
-  }
-`;
-
-let kbtuDataPromise: Promise<KbtuAsciiData> | undefined;
-
-function loadKbtuData(): Promise<KbtuAsciiData> {
-  const dataWindow = window as Window & { KBTU?: KbtuAsciiData };
-
-  if (dataWindow.KBTU) {
-    return Promise.resolve(dataWindow.KBTU);
-  }
-
-  if (!kbtuDataPromise) {
-    kbtuDataPromise = new Promise<KbtuAsciiData>((resolve, reject) => {
-      const script = document.createElement("script");
-      script.src = "/data/kbtu.js";
-      script.async = true;
-      script.onload = () => {
-        if (dataWindow.KBTU) {
-          resolve(dataWindow.KBTU);
-        } else {
-          reject(
-            new Error("KBTU grid script loaded without defining window.KBTU"),
-          );
-        }
-      };
-      script.onerror = () => reject(new Error("Unable to load /data/kbtu.js"));
-      document.head.append(script);
-    }).catch((error: unknown) => {
-      kbtuDataPromise = undefined;
-      throw error;
-    });
-  }
-
-  return kbtuDataPromise;
-}
-
-function rgba(hex: string, alpha: number): string {
-  const n = Number.parseInt(hex.slice(1), 16);
-  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${alpha})`;
-}
-
 /** Picks the grid by the width the building itself will occupy in the stage. */
 function chooseVariant(width: number, height: number): KbtuVariantName {
   const cols = Math.max(20, Math.round(Math.min(width, height * 1.6) / 8));
@@ -254,7 +63,7 @@ function chooseVariant(width: number, height: number): KbtuVariantName {
   return "K80";
 }
 
-function createGlyphAtlas(
+function createKbtuAtlas(
   glyphs: string,
   fontFamily: string,
   cellPxW: number,
@@ -262,60 +71,19 @@ function createGlyphAtlas(
   dpr: number,
   glowEnabled: boolean,
 ): GlyphAtlas {
-  const gw = Math.max(2, Math.round(cellPxW));
-  const gh = Math.max(3, Math.round(cellPxH));
-  const shadow = glowEnabled ? GLOW_PX : 0;
-  const pad = Math.ceil(shadow * dpr) + 1;
-  const slotW = gw + 2 * pad;
-  const slotH = gh + 2 * pad;
-
-  const canvas = document.createElement("canvas");
-  canvas.width = slotW * glyphs.length;
-  canvas.height = slotH * PALETTE.length;
-  const context = canvas.getContext("2d");
-
-  if (!context) {
-    throw new Error("Unable to create the KBTU glyph atlas");
-  }
-
-  context.clearRect(0, 0, canvas.width, canvas.height);
-  context.font = `${Math.max(4, Math.round(gh * 0.95))}px "${fontFamily}", monospace`;
-  context.textAlign = "center";
-  context.textBaseline = "middle";
-
-  for (let colorIndex = 0; colorIndex < PALETTE.length; colorIndex += 1) {
-    const color = PALETTE[colorIndex];
-    context.fillStyle = color;
-    if (shadow > 0) {
-      context.shadowColor = rgba(color, 0.5);
-      context.shadowBlur = shadow * dpr;
-    } else {
-      context.shadowBlur = 0;
-    }
-
-    for (let glyphIndex = 0; glyphIndex < glyphs.length; glyphIndex += 1) {
-      context.fillText(
-        glyphs[glyphIndex],
-        glyphIndex * slotW + slotW / 2,
-        colorIndex * slotH + slotH / 2,
-      );
-    }
-  }
-
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.flipY = false;
-  texture.magFilter = THREE.NearestFilter;
-  texture.minFilter = THREE.NearestFilter;
-  texture.generateMipmaps = false;
-  texture.premultiplyAlpha = true;
-
-  return {
-    texture,
-    slotW,
-    slotH,
-    width: canvas.width,
-    height: canvas.height,
-  };
+  return createGlyphAtlas({
+    glyphs,
+    colors: PALETTE,
+    fontFamily,
+    glyphWidth: Math.round(cellPxW),
+    glyphHeight: Math.round(cellPxH),
+    dpr,
+    glowPx: glowEnabled ? GLOW_PX : 0,
+    extraPad: 1,
+    fontScale: 0.95,
+    shadowAlpha: 0.5,
+    label: "KBTU",
+  });
 }
 
 function createBuildingGeometry(
@@ -608,7 +376,7 @@ export function KbtuThreeModel() {
       let built = createBuildingGeometry(source, currentVariant);
       geometry = built.geometry;
 
-      atlas = createGlyphAtlas(
+      atlas = createKbtuAtlas(
         glyphs,
         "KBTU Plex Mono",
         8,
@@ -860,7 +628,7 @@ export function KbtuThreeModel() {
         const cellPxW = variant.cell_w * pxPerWorld;
         const cellPxH = variant.cell_h * pxPerWorld;
 
-        const nextAtlas = createGlyphAtlas(
+        const nextAtlas = createKbtuAtlas(
           glyphs,
           "KBTU Plex Mono",
           cellPxW,
